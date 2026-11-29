@@ -1,0 +1,182 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Liturgy } from "../domain/content/schema";
+import { loadLiturgy } from "../domain/content/repository";
+import { liturgicalContext } from "../domain/calendar/context";
+import { fixedFromIso, todayFixed } from "../domain/calendar/coptic";
+import { placeItems, step } from "../domain/navigation";
+import { persisted, useSettings } from "../state/settings";
+import { STRINGS } from "../i18n/strings";
+import { setKeepAwake } from "../platform/wakeLock";
+import { AppContext, AppCtx } from "./AppContext";
+import { ItemCard } from "./ItemCard";
+import { TocSheet } from "./TocSheet";
+import { SettingsSheet } from "./SettingsSheet";
+import { DaySheet, copticDateLabel } from "./DaySheet";
+
+const position = persisted<string | null>("current-item", null);
+
+function scrollToItem(id: string, smooth = true) {
+  document.getElementById(`item-${id}`)?.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+}
+
+export function App() {
+  const settings = useSettings();
+  const [liturgy, setLiturgy] = useState<Liturgy | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<"toc" | "settings" | "day" | null>(null);
+  const [currentId, setCurrentId] = useState<string | null>(() => position.load());
+
+  useEffect(() => {
+    loadLiturgy("st-basil").then(setLiturgy, (e) => setError(String(e)));
+  }, []);
+
+  const day = useMemo(
+    () =>
+      liturgicalContext(settings.dateOverride ? fixedFromIso(settings.dateOverride) : todayFixed(), {
+        bishop: settings.bishop,
+        monastery: settings.monastery,
+      }),
+    [settings.dateOverride, settings.bishop, settings.monastery],
+  );
+
+  const ctx: AppCtx = useMemo(() => {
+    const lang = settings.uiLang;
+    return { settings, t: STRINGS[lang], day, L: (x) => (lang === "en" && x.en ? x.en : x.ar) };
+  }, [settings, day]);
+
+  // document-level preferences
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = settings.uiLang;
+    root.dir = settings.uiLang === "ar" ? "rtl" : "ltr";
+    if (settings.theme === "system") delete root.dataset.theme;
+    else root.dataset.theme = settings.theme;
+    root.style.setProperty("--fs", String(settings.fontScale));
+  }, [settings.uiLang, settings.theme, settings.fontScale]);
+
+  useEffect(() => {
+    void setKeepAwake(settings.keepAwake);
+  }, [settings.keepAwake]);
+
+  const placed = useMemo(() => (liturgy ? placeItems(liturgy, day.tags) : []), [liturgy, day.tags]);
+
+  const select = useCallback((id: string, scroll = false) => {
+    setCurrentId(id);
+    position.save(id);
+    if (scroll) requestAnimationFrame(() => scrollToItem(id));
+  }, []);
+
+  // restore reading position once content is on screen
+  useEffect(() => {
+    if (liturgy && currentId) requestAnimationFrame(() => scrollToItem(currentId, false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liturgy]);
+
+  const go = (dir: 1 | -1) => {
+    const id = step(placed, currentId, dir);
+    if (id) select(id, true);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (sheet || (e.target as HTMLElement)?.tagName === "INPUT") return;
+      if (e.key === "ArrowDown" || e.key === "j") go(1);
+      if (e.key === "ArrowUp" || e.key === "k") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const t = ctx.t;
+  const current = placed.find((p) => p.item.id === currentId);
+  const dayChip = day.labels[0] ? ctx.L(day.labels[0]) : t.weekdays[day.weekday];
+  const isOtherDay = settings.dateOverride != null && fixedFromIso(settings.dateOverride) !== todayFixed();
+
+  return (
+    <AppContext.Provider value={ctx}>
+      <header className="appbar">
+        <button className="icon-btn" onClick={() => setSheet("toc")} aria-label={t.contents}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+        <div className="brand">
+          <span className="cross" aria-hidden>
+            <svg viewBox="0 0 24 24">
+              <path d="M10 2h4v4h4v-2h2v8h-2v-2h-4v12h-4V10H6v2H4V4h2v2h4z" />
+            </svg>
+          </span>
+          <span className="brand-name">{t.appTitle}</span>
+        </div>
+        <button className={`day-chip${isOtherDay ? " other" : ""}`} onClick={() => setSheet("day")}>
+          <span className="dc-main">{dayChip}</span>
+          <span className="dc-sub">{copticDateLabel(day.coptic, settings.uiLang)}</span>
+        </button>
+        <button className="icon-btn" onClick={() => setSheet("settings")} aria-label={t.settings}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M3 19L8.5 5h1L15 19M5.2 14h7.6M15.5 19l3-8 3 8M16.4 16.6h4.2" />
+          </svg>
+        </button>
+      </header>
+
+      <main className="reader">
+        {error && <p className="error">{error}</p>}
+        {!liturgy && !error && <p className="loading">…</p>}
+        {liturgy &&
+          liturgy.sections.map((section) => (
+            <section key={section.id} className="section" aria-labelledby={`sec-${section.id}`}>
+              <h2 className="section-title" id={`sec-${section.id}`}>
+                <span>{ctx.L(section.title)}</span>
+                {settings.uiLang === "en" && <span className="st-ar">{section.title.ar}</span>}
+              </h2>
+              {placed
+                .filter((p) => p.section.id === section.id)
+                .map((p) => (
+                  <ItemCard key={p.item.id} placed={p} current={p.item.id === currentId} onSelect={select} />
+                ))}
+            </section>
+          ))}
+        {liturgy && (
+          <footer className="colophon">
+            <p>
+              {t.sources}:{" "}
+              <a href={liturgy.sources?.url} target="_blank" rel="noreferrer">
+                {liturgy.sources?.primary}
+              </a>
+            </p>
+          </footer>
+        )}
+      </main>
+
+      <nav className="followbar" aria-label="Follow">
+        <button className="fb-btn" onClick={() => go(-1)} aria-label={t.prev}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M6 15l6-6 6 6" />
+          </svg>
+        </button>
+        <button className="fb-now" onClick={() => (currentId ? scrollToItem(currentId) : go(1))}>
+          <span className="fb-label">{t.nowAt}</span>
+          <span className="fb-title">{current ? ctx.L(current.item.title) : "—"}</span>
+        </button>
+        <button className="fb-btn" onClick={() => go(1)} aria-label={t.next}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </nav>
+
+      <TocSheet
+        open={sheet === "toc"}
+        onClose={() => setSheet(null)}
+        placed={placed}
+        currentId={currentId}
+        onJump={(id) => {
+          setSheet(null);
+          select(id, true);
+        }}
+      />
+      <SettingsSheet open={sheet === "settings"} onClose={() => setSheet(null)} />
+      <DaySheet open={sheet === "day"} onClose={() => setSheet(null)} />
+    </AppContext.Provider>
+  );
+}
