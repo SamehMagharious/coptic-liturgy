@@ -7,13 +7,14 @@ import { ConditionBadge } from "./ConditionBadge";
 const LONG = 140; // characters before a priest/deacon prayer is folded in focus mode
 
 export function TextBlockView({ block }: { block: TextBlock }) {
-  const { settings: s, t, day } = useApp();
+  const { settings: s, t, day, reveal } = useApp();
   const [open, setOpen] = useState(false);
   const active = evaluate(block.when, day.tags);
-  if (!active && s.conditionalMode === "today") return null;
+  const revealed = reveal?.blockId === block.id;
+  if (!active && s.conditionalMode === "today" && !revealed) return null;
 
   const foldable = s.focusPeople && block.role !== "people" && block.ar.length > LONG;
-  const folded = foldable && !open;
+  const folded = foldable && !open && !revealed;
 
   const cols: { key: string; text: string; cls: string; dir: "rtl" | "ltr"; label: string }[] = [];
   const ar = { key: "ar", text: block.ar, cls: "col ar", dir: "rtl" as const, label: t.arabic };
@@ -31,7 +32,10 @@ export function TextBlockView({ block }: { block: TextBlock }) {
   const layout = s.layout === "side" && cols.length > 1 ? `side n${cols.length}` : "stack";
 
   return (
-    <div className={`blk role-${block.role}${active ? "" : " inactive"}${folded ? " folded" : ""}`}>
+    <div
+      id={`blk-${block.id}`}
+      className={`blk role-${block.role}${active ? "" : " inactive"}${folded ? " folded" : ""}${revealed ? " flash" : ""}`}
+    >
       <div className="blk-head">
         <span className="role">{t[block.role]}</span>
         {block.when && <ConditionBadge cond={block.when} active={active} />}

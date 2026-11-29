@@ -9,6 +9,13 @@ export interface AppCtx {
   day: LiturgicalContext;
   /** Pick the UI-language variant of a localized text. */
   L: (text: { ar: string; en?: string }) => string;
+  /** Item/block opened from a search result: shown even if not said today, and flashed. */
+  reveal: Reveal | null;
+}
+
+export interface Reveal {
+  itemId: string;
+  blockId: string | null;
 }
 
 export const AppContext = createContext<AppCtx | null>(null);

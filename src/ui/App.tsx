@@ -7,11 +7,12 @@ import { placeItems, step } from "../domain/navigation";
 import { persisted, useSettings } from "../state/settings";
 import { STRINGS } from "../i18n/strings";
 import { setKeepAwake } from "../platform/wakeLock";
-import { AppContext, AppCtx } from "./AppContext";
+import { AppContext, AppCtx, Reveal } from "./AppContext";
 import { ItemCard } from "./ItemCard";
 import { TocSheet } from "./TocSheet";
 import { SettingsSheet } from "./SettingsSheet";
 import { DaySheet, copticDateLabel } from "./DaySheet";
+import { SearchSheet } from "./SearchSheet";
 
 const position = persisted<string | null>("current-item", null);
 
@@ -23,7 +24,8 @@ export function App() {
   const settings = useSettings();
   const [liturgy, setLiturgy] = useState<Liturgy | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<"toc" | "settings" | "day" | null>(null);
+  const [sheet, setSheet] = useState<"toc" | "settings" | "day" | "search" | null>(null);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
   const [currentId, setCurrentId] = useState<string | null>(() => position.load());
 
   useEffect(() => {
@@ -41,8 +43,8 @@ export function App() {
 
   const ctx: AppCtx = useMemo(() => {
     const lang = settings.uiLang;
-    return { settings, t: STRINGS[lang], day, L: (x) => (lang === "en" && x.en ? x.en : x.ar) };
-  }, [settings, day]);
+    return { settings, t: STRINGS[lang], day, reveal, L: (x) => (lang === "en" && x.en ? x.en : x.ar) };
+  }, [settings, day, reveal]);
 
   // document-level preferences
   useEffect(() => {
@@ -72,6 +74,20 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liturgy]);
 
+  const openResult = (itemId: string, blockId: string | null) => {
+    setSheet(null);
+    setReveal({ itemId, blockId });
+    setCurrentId(itemId);
+    position.save(itemId);
+    // wait for the revealed item/block to render, then bring the match into view
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = (blockId && document.getElementById(`blk-${blockId}`)) || document.getElementById(`item-${itemId}`);
+        el?.scrollIntoView({ block: blockId ? "center" : "start", behavior: "smooth" });
+      }),
+    );
+  };
+
   const go = (dir: 1 | -1) => {
     const id = step(placed, currentId, dir);
     if (id) select(id, true);
@@ -79,6 +95,11 @@ export function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !sheet && (e.target as HTMLElement)?.tagName !== "INPUT")) {
+        e.preventDefault();
+        setSheet("search");
+        return;
+      }
       if (sheet || (e.target as HTMLElement)?.tagName === "INPUT") return;
       if (e.key === "ArrowDown" || e.key === "j") go(1);
       if (e.key === "ArrowUp" || e.key === "k") go(-1);
@@ -111,6 +132,12 @@ export function App() {
         <button className={`day-chip${isOtherDay ? " other" : ""}`} onClick={() => setSheet("day")}>
           <span className="dc-main">{dayChip}</span>
           <span className="dc-sub">{copticDateLabel(day.coptic, settings.uiLang)}</span>
+        </button>
+        <button className="icon-btn" onClick={() => setSheet("search")} aria-label={t.search}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.5 4.5" />
+          </svg>
         </button>
         <button className="icon-btn" onClick={() => setSheet("settings")} aria-label={t.settings}>
           <svg viewBox="0 0 24 24" aria-hidden>
@@ -177,6 +204,7 @@ export function App() {
       />
       <SettingsSheet open={sheet === "settings"} onClose={() => setSheet(null)} />
       <DaySheet open={sheet === "day"} onClose={() => setSheet(null)} />
+      <SearchSheet open={sheet === "search"} onClose={() => setSheet(null)} liturgy={liturgy} onOpenResult={openResult} />
     </AppContext.Provider>
   );
 }

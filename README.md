@@ -9,6 +9,7 @@ Follow the Coptic Orthodox Liturgy of St. Basil and say the hymns along with the
 - Conditional hymns carry a badge (e.g. *Fasting weekdays*, *When a bishop is present*, *Watos days*). "Show today's" hides the ones not said today; "Show all" shows everything.
 - Coptic calendar built in: Coptic date, Coptic Easter, Great Lent, Holy Fifty Days, Nativity Fast, Kiahk, Apostles' Fast, Wednesday/Friday fasts, agricultural seasons. Pick another date to prepare ahead.
 - Follow-along bar: ▲ / ▼ moves to the previous / next part said today; tap any title to mark where you are. Position is remembered.
+- Search (🔍 in the top bar, or `/` / Ctrl+K): titles, Arabic, Coptic-Arabic and English. Coptic-Arabic spellings are matched loosely (اوشت finds أوأوشت, إيقول finds إيفول); results show highlighted snippets, can be limited to the people's parts, and open straight to the matching line, even for hymns not said today. Recent searches are remembered.
 - Display options: columns (Arabic, Coptic-Arabic, English where available), side-by-side or stacked, text size, light/dark, rubrics folded/shown/hidden, "focus on the people's parts", keep screen on, English or Arabic interface.
 - Works offline once loaded; bundled Arabic font.
 

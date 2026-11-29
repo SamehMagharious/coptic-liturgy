@@ -55,6 +55,14 @@ const en = {
   sources: "Source",
   conditionalNote: "Conditional",
   reset: "Reset display settings",
+  search: "Search",
+  searchPlaceholder: "Arabic, Coptic or English…",
+  searchHint: "Search titles and text. Spellings of the Coptic are matched loosely, so اوشت finds أوأوشت.",
+  noResults: "Nothing found",
+  peopleOnly: "Only the people's parts",
+  recent: "Recent",
+  results: (n: number) => (n === 1 ? "1 part" : `${n} parts`),
+  approx: "similar spelling",
   weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
 };
 
@@ -115,6 +123,14 @@ const ar: Strings = {
   sources: "المصدر",
   conditionalNote: "متغير",
   reset: "استعادة إعدادات العرض",
+  search: "بحث",
+  searchPlaceholder: "عربي أو قبطي معرب أو إنجليزي…",
+  searchHint: "ابحث في العناوين والنصوص. يُطابَق القبطي المعرب بمرونة، فكلمة اوشت تجد أوأوشت.",
+  noResults: "لا توجد نتائج",
+  peopleOnly: "مردات الشعب فقط",
+  recent: "عمليات بحث سابقة",
+  results: (n: number) => (n === 1 ? "جزء واحد" : n === 2 ? "جزءان" : n <= 10 ? `${n} أجزاء` : `${n} جزءًا`),
+  approx: "تهجئة مقاربة",
   weekdays: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
 };
 

@@ -21,6 +21,10 @@
 | 8 | **Lazy-loaded content per liturgy** through `domain/content/repository.ts`. | Adding liturgies does not grow first load; later the repository can fetch updated content and cache it offline. | Bundling everything eagerly. |
 | 9 | **Bundled Arabic font** (Noto Naskh Arabic, OFL). | Same rendering offline and on every device. | System fonts (inconsistent Naskh quality on Android). |
 
+## Search
+
+`domain/search.ts` indexes titles and every text block. Matching runs at three strengths, ranked in this order: **phrase** (light Arabic normalisation: hamza/alef forms, tashkeel, ى/ي, ة/ه), **words** (all query words at word starts, any order, allowing attached و ف ب ل ك), and **skeleton** (consonants only, spaces removed, look-alike letters folded: ق/ف, ط/ت, ص/ث/س, ذ/ظ/ز …) for the inconsistent Coptic-Arabic spellings. Every normalised string keeps a map back to the original, so highlights are exact. The index is built in memory per liturgy (~500 blocks, well under a millisecond per query); if content grows to thousands of blocks, move indexing to a Web Worker behind the same interface.
+
 ## Layers
 
 ```
@@ -34,6 +38,7 @@ src/
     content/schema.ts           zod schema → TS types
     content/repository.ts       lazy loading of liturgies
     navigation.ts               ordering + "next item said today"
+    search.ts                   index + 3-strength matching (phrase → words → consonant skeleton)
   platform/                     ← the only code that touches device APIs
     storage.ts                  KeyValueStore (web: localStorage; native: Preferences)
     wakeLock.ts                 keep the screen on

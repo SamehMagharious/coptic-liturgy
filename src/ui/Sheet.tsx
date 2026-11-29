@@ -6,7 +6,7 @@ interface Props {
   title: string;
   onClose: () => void;
   children: ReactNode;
-  side?: "bottom" | "start";
+  side?: "bottom" | "start" | "full";
 }
 
 /** Modal sheet: slides up from the bottom (or in from the side for the contents). */
@@ -17,12 +17,12 @@ export function Sheet({ open, title, onClose, children, side = "bottom" }: Props
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    ref.current?.focus();
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="scrim" onClick={onClose}>
+    <div className={`scrim scrim-${side}`} onClick={onClose}>
       <div
         className={`sheet ${side}`}
         role="dialog"

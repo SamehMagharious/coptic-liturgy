@@ -12,9 +12,10 @@ interface Props {
 
 function ItemCardImpl({ placed, current, onSelect }: Props) {
   const { item, active } = placed;
-  const { settings: s, t, L } = useApp();
+  const { settings: s, t, L, reveal } = useApp();
   const [peek, setPeek] = useState(false);
-  const hiddenToday = !active && s.conditionalMode === "today" && !peek;
+  const revealed = reveal?.itemId === item.id;
+  const hiddenToday = !active && s.conditionalMode === "today" && !peek && !revealed;
   const sub = s.uiLang === "en" ? item.title.ar : item.title.en;
 
   return (
@@ -31,7 +32,7 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
         <div className="badges">
           {item.when && <ConditionBadge cond={item.when} active={active} />}
           {item.optional && <span className="badge opt">{t.optional}</span>}
-          {!active && s.conditionalMode === "today" && (
+          {!active && s.conditionalMode === "today" && !revealed && (
             <button className="link" onClick={() => setPeek(!peek)} aria-expanded={peek}>
               {peek ? t.hide : t.showAnyway}
             </button>
