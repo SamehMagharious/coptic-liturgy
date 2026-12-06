@@ -41,3 +41,29 @@ Auto-follow over the whole liturgy (`tracker.py`, forward-only, nearby parts pre
 
 Run: `python3 evaluate.py transcripts-whisper-small.jsonl ../../content/liturgies/st-basil.json`,
 `python3 grid.py`, `python3 tracker.py hedra`.
+
+## Experiment 2 (Dec 2026): English Mass, longer listening, belief tracking, audio matching
+
+Added: Fr. Anthony Hanna's St. Basil Liturgy in English (`tracks_en.txt`, 331 clips, Whisper `en`),
+continuous 20 s clips for the two Arabic recordings, `matcher2.py` (English word matching with
+thee/thou folding), `hmm.py` (belief over all parts instead of one guess), `exp2.py`.
+
+| | Arabic clear (Ayad) | Arabic harder (Hedra) | English |
+|---|---|---|---|
+| One clip, nearby parts: top-1 / top-3 | 74% / 87% | 55% / 88% | 83% / 90% |
+| Listen until confident: answers / right / median wait | 95% / 77% / 40 s | 87% / 78% / 60 s | 81% / 81% / 20 s |
+| Same, position unknown | 91% / 84% / 40 s | 82% / 69% / 60 s | 74% / 87% / 40 s |
+| Follow along (belief): right / right when confident | 64% / 77% | 56% / 67% | 72% / 96% |
+
+- Longer listening helps most when the position is unknown (Ayad 39% at 20 s → 68% at 2 min); it plateaus after ~1–2 min.
+- Belief tracking never collapses (60–76% across 40 settings) unlike the greedy tracker (1–80%).
+- English needs the app's English text completed: with today's English (191/281 lines) one-clip top-1 is 63%, with the
+  St-Takla English of each part added it is 83%.
+
+Direct audio matching (`audio_match.py`, `hymn_id.py`, 22 people's hymns × 2–3 cantors from tasbeha.org
+"Congregation Responses", leave-one-cantor-out):
+- Shazam-style landmarks: 100% on the same recording, 14% across singers (chance 15%) — only finds identical recordings.
+- Chroma + DTW: 12% of 22 hymns (chance 5%), 27% among nearby hymns (chance 16%).
+- Pitch contour + DTW: 20 s → 19% / nearby 41% (top-3 67%); 40 s → 24% / nearby 38% (top-3 72%).
+- Conclusion: a real but weak signal; useful only as extra evidence during chanted Coptic hymns, and needs a
+  reference recording per hymn shipped with the app.
