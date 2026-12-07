@@ -267,6 +267,40 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 @keyframes flash { 0%, 35% { box-shadow: 0 0 0 3px var(--gold); } 100% { box-shadow: 0 0 0 3px transparent; } }
 @media (prefers-reduced-motion: reduce) { .blk.flash { animation: none; box-shadow: 0 0 0 2px var(--gold); } }
 
+/* ---------- listening ---------- */
+.mic-row { display: flex; align-items: center; gap: 16px; padding: 18px 0 8px; }
+.mic { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #fff; flex: none; box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 40%, transparent); }
+.mic svg { width: 32px; height: 32px; }
+.mic.on { background: var(--red); animation: pulse 1.6s ease-out infinite; }
+.mic.on svg { fill: currentColor; stroke: none; }
+.mic:disabled { opacity: 0.5; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+@media (prefers-reduced-motion: reduce) { .mic.on { animation: none; } }
+.mic-label { display: flex; flex-direction: column; }
+.mic-label strong { font-size: 17px; }
+.mic-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.heard { padding: 8px 0; border-top: 1px solid var(--line); }
+.heard p { margin: 0; font-family: var(--naskh); font-size: 16px; line-height: 1.7; color: var(--cop); max-height: 5.2em; overflow: hidden; }
+.answer { margin: 8px 0; padding: 14px; border-radius: 14px; background: var(--gold-bg); border: 1px solid var(--gold-line); }
+.answer-title { margin: 2px 0 12px; font-size: 20px; font-weight: 800; }
+:root[lang="ar"] .answer-title { font-family: var(--naskh); font-size: 22px; }
+.answer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.ghost-inline { background: none; color: var(--gold); border: 1px solid var(--gold-line); }
+.cands { padding: 8px 0; display: grid; gap: 6px; }
+.cand { display: grid; grid-template-columns: minmax(0, 1fr) 72px 40px; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 10px; text-align: start; background: color-mix(in srgb, var(--gold-bg) 60%, transparent); }
+:root[lang="ar"] .cand-title { font-family: var(--naskh); font-size: 17px; }
+.cand-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.cand-bar span { display: block; height: 100%; background: var(--gold); }
+.cand-p { font-size: 12.5px; color: var(--muted); text-align: end; font-variant-numeric: tabular-nums; }
+.error-note { color: var(--red); font-size: 14px; margin: 6px 0; }
+.fine { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+.icon-btn.live { color: var(--red); }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-inline-end: 6px; animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.ask-banner { position: fixed; inset-inline: 12px; bottom: calc(var(--fb) + 10px); z-index: 25; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--gold-line); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
+.ask-banner span { flex: 1 1 100%; }
+:root[lang="ar"] .ask-banner strong { font-family: var(--naskh); font-size: 17px; }
+
 .colophon { margin-top: 28px; color: var(--muted); font-size: 13px; }
 .colophon a { color: var(--red); }
 .loading, .error { padding: 40px 0; text-align: center; color: var(--muted); }

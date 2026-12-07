@@ -27,6 +27,7 @@ export interface Settings {
   bishop: boolean;
   monastery: boolean;
   keepAwake: boolean;
+  massLang: "ar" | "en"; // language the Mass is prayed in, for listening
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   bishop: false,
   monastery: false,
   keepAwake: true,
+  massLang: "ar",
 };
 
 const KEY = "coptic-liturgy:settings:v1";

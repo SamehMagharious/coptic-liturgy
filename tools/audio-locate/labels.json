@@ -1,0 +1,442 @@
+{
+"ayad|01.Trisagion_Hymn.mp3": {
+"labels": [
+"synaxarium-trisagion"
+],
+"content": true
+},
+"ayad|02.Psalm_n_Gospel.mp3": {
+"labels": [
+"gospel-litany",
+"gospel"
+],
+"content": false
+},
+"ayad|03.Gospel_Response-Creed.mp3": {
+"labels": [
+"gospel-response",
+"litany-peace",
+"litany-fathers",
+"litany-assemblies",
+"creed"
+],
+"content": true
+},
+"ayad|04.Reconciliation_Prayer.mp3": {
+"labels": [
+"reconciliation",
+"aspasmos-adam",
+"aspasasthe",
+"hiten-ni-presvia"
+],
+"content": true
+},
+"ayad|05.Anaphora.mp3": {
+"labels": [
+"axion",
+"aspasmos-watos",
+"ni-cherubim"
+],
+"content": true
+},
+"ayad|06.Watos_Aspasmos-O_Lord_of_powers.mp3": {
+"labels": [
+"aspasmos-watos",
+"ni-cherubim"
+],
+"content": true
+},
+"ayad|07.Agios.mp3": {
+"labels": [
+"ni-cherubim",
+"agios-anaphora",
+"incarnation"
+],
+"content": true
+},
+"ayad|08.Institution_Narrative.mp3": {
+"labels": [
+"incarnation",
+"resurrection",
+"institution",
+"signing-bread",
+"signing-cup",
+"amen-ton-thanaton"
+],
+"content": true
+},
+"ayad|09.Therefore,_as_we_also_commemorate.mp3": {
+"labels": [
+"amen-ton-thanaton",
+"epiclesis",
+"make-us-worthy"
+],
+"content": true
+},
+"ayad|10.7_Short_Litanies.mp3": {
+"labels": [
+"make-us-worthy",
+"int-peace",
+"int-fathers",
+"int-place",
+"int-mercy",
+"int-waters",
+"int-seeds",
+"int-airs",
+"int-raise",
+"int-oblations"
+],
+"content": true
+},
+"ayad|11.Commemoration.mp3": {
+"labels": [
+"commemoration",
+"diptych",
+"pi-nishti",
+"erepou-esmou"
+],
+"content": true
+},
+"ayad|12.Those_O_Lord.mp3": {
+"labels": [
+"hos-een",
+"lead-us"
+],
+"content": true
+},
+"ayad|13.Intro_of_the_Fraction.mp3": {
+"labels": [
+"lead-us",
+"thanksgiving-again",
+"holy-body",
+"fraction"
+],
+"content": true
+},
+"ayad|14.Fraction.mp3": {
+"labels": [
+"fraction",
+"lords-prayer"
+],
+"content": true
+},
+"hedra|01.Trisagion_Litany-Gospel.mp3": {
+"labels": [
+"synaxarium-trisagion",
+"gospel-litany",
+"gospel"
+],
+"content": true
+},
+"hedra|02.Psalm_n_Gospel.mp3": {
+"labels": [
+"gospel-litany",
+"gospel"
+],
+"content": false
+},
+"hedra|03.Gospel_Response-Creed.mp3": {
+"labels": [
+"gospel-response",
+"litany-peace",
+"litany-fathers",
+"litany-assemblies",
+"creed"
+],
+"content": true
+},
+"hedra|04.Reconciliation.mp3": {
+"labels": [
+"reconciliation",
+"aspasmos-adam",
+"aspasasthe",
+"hiten-ni-presvia"
+],
+"content": true
+},
+"hedra|05.Anaphora.mp3": {
+"labels": [
+"axion",
+"aspasmos-watos",
+"ni-cherubim"
+],
+"content": true
+},
+"hedra|06.Agios,Agios,Agios.mp3": {
+"labels": [
+"ni-cherubim",
+"agios-anaphora",
+"incarnation",
+"resurrection"
+],
+"content": true
+},
+"hedra|07.Institution.mp3": {
+"labels": [
+"incarnation",
+"resurrection",
+"institution",
+"signing-bread",
+"signing-cup",
+"amen-ton-thanaton",
+"epiclesis"
+],
+"content": true
+},
+"hedra|08.Litanies.mp3": {
+"labels": [
+"epiclesis",
+"make-us-worthy",
+"int-peace",
+"int-fathers",
+"int-place",
+"int-mercy",
+"int-waters",
+"int-seeds",
+"int-airs",
+"int-raise",
+"int-oblations"
+],
+"content": true
+},
+"hedra|09.Commemoration.mp3": {
+"labels": [
+"commemoration",
+"diptych",
+"pi-nishti",
+"erepou-esmou",
+"hos-een",
+"lead-us"
+],
+"content": true
+},
+"hedra|10.O_Master-St.Gregory.mp3": {
+"labels": [],
+"content": false
+},
+"hedra|11.Fraction-Apostles Fast.mp3": {
+"labels": [
+"thanksgiving-again",
+"holy-body",
+"fraction",
+"lords-prayer"
+],
+"content": false
+},
+"hedra|12.Confession.mp3": {
+"labels": [
+"lords-prayer",
+"awashy",
+"ta-agia",
+"soma-agion",
+"confession",
+"deacon-confession",
+"distribution"
+],
+"content": true
+},
+"english|01.Kerie_Leison.mp3": {
+"labels": [
+"choosing-lamb",
+"lamb-procession"
+],
+"content": true
+},
+"english|02.The_Offertory.mp3": {
+"labels": [
+"lamb-procession",
+"alleluia-fai-pe",
+"alleluia-je-efmevi",
+"signing-lamb",
+"deacon-response-offertory",
+"thanksgiving"
+],
+"content": true
+},
+"english|03.Absolution_of_the_Servants.mp3": {
+"labels": [
+"thanksgiving",
+"sotis-amen",
+"offertory-prayer",
+"absolution-servants"
+],
+"content": true
+},
+"english|04.Saved,_Tai_Shouri.mp3": {
+"labels": [
+"sotis-amen",
+"absolution-servants",
+"pauline-incense",
+"tai-shori",
+"ti-shori"
+],
+"content": true
+},
+"english|05.Hymn_of_the_Intercessions.mp3": {
+"labels": [
+"hitenies"
+],
+"content": true
+},
+"english|06.Litany_for_the_Gospel.mp3": {
+"labels": [
+"synaxarium-trisagion",
+"gospel-litany"
+],
+"content": true
+},
+"english|07.Psalm_n_Gospel.mp3": {
+"labels": [
+"gospel-litany",
+"gospel"
+],
+"content": false
+},
+"english|08.Orthodox_Creed.mp3": {
+"labels": [
+"gospel-response",
+"litany-peace",
+"litany-fathers",
+"litany-assemblies",
+"creed"
+],
+"content": true
+},
+"english|09.Reconciliation_Prayer.mp3": {
+"labels": [
+"reconciliation"
+],
+"content": true
+},
+"english|10.Adam_Aspasmos-Rejoice_O_Mary.mp3": {
+"labels": [
+"reconciliation",
+"aspasmos-adam"
+],
+"content": true
+},
+"english|11.Greet_one_another,_Through_the_intercessions_.mp3": {
+"labels": [
+"aspasasthe",
+"hiten-ni-presvia"
+],
+"content": true
+},
+"english|12.Anaphora.mp3": {
+"labels": [
+"axion",
+"aspasmos-watos",
+"ni-cherubim"
+],
+"content": true
+},
+"english|13.Agios.mp3": {
+"labels": [
+"ni-cherubim",
+"agios-anaphora",
+"incarnation",
+"resurrection"
+],
+"content": true
+},
+"english|14.Institution_Narrative.mp3": {
+"labels": [
+"incarnation",
+"resurrection",
+"institution",
+"signing-bread",
+"signing-cup",
+"amen-ton-thanaton"
+],
+"content": true
+},
+"english|15.Therefore,_as_we_also_commemorate.mp3": {
+"labels": [
+"amen-ton-thanaton",
+"epiclesis",
+"make-us-worthy"
+],
+"content": true
+},
+"english|16.Seven_Short_Litanies.mp3": {
+"labels": [
+"make-us-worthy",
+"int-peace",
+"int-fathers",
+"int-place",
+"int-mercy",
+"int-waters",
+"int-seeds",
+"int-airs",
+"int-raise",
+"int-oblations"
+],
+"content": true
+},
+"english|17.Commemoration.mp3": {
+"labels": [
+"commemoration",
+"diptych",
+"pi-nishti",
+"erepou-esmou",
+"hos-een",
+"lead-us"
+],
+"content": true
+},
+"english|18.Intro_to_the_Fraction.mp3": {
+"labels": [
+"hos-een",
+"lead-us",
+"thanksgiving-again",
+"holy-body",
+"fraction"
+],
+"content": true
+},
+"english|19.Fraction-O_Master,_Lord_our_God.mp3": {
+"labels": [
+"fraction",
+"lords-prayer"
+],
+"content": true
+},
+"english|20.Confession.mp3": {
+"labels": [
+"lords-prayer",
+"awashy",
+"ta-agia",
+"soma-agion",
+"confession",
+"deacon-confession"
+],
+"content": true
+},
+"english|21.Psalm_150.mp3": {
+"labels": [
+"distribution",
+"psalm-150"
+],
+"content": true
+},
+"english|22.Ek-esmaro-oot.mp3": {
+"labels": [
+"psalm-150",
+"bi-oik"
+],
+"content": false
+},
+"english|23.Pi-oik.mp3": {
+"labels": [
+"bi-oik"
+],
+"content": true
+},
+"english|24.Conclusion.mp3": {
+"labels": [
+"after-communion",
+"dismissal"
+],
+"content": true
+}
+}

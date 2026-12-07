@@ -13,6 +13,8 @@ import { TocSheet } from "./TocSheet";
 import { SettingsSheet } from "./SettingsSheet";
 import { DaySheet, copticDateLabel } from "./DaySheet";
 import { SearchSheet } from "./SearchSheet";
+import { ListenSheet } from "./ListenSheet";
+import { useListen } from "./useListen";
 
 const position = persisted<string | null>("current-item", null);
 
@@ -24,7 +26,7 @@ export function App() {
   const settings = useSettings();
   const [liturgy, setLiturgy] = useState<Liturgy | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<"toc" | "settings" | "day" | "search" | null>(null);
+  const [sheet, setSheet] = useState<"toc" | "settings" | "day" | "search" | "listen" | null>(null);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [currentId, setCurrentId] = useState<string | null>(() => position.load());
 
@@ -73,6 +75,9 @@ export function App() {
     if (liturgy && currentId) requestAnimationFrame(() => scrollToItem(currentId, false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liturgy]);
+
+  const listen = useListen({ liturgy, placed, currentId, onMove: (id) => select(id, true) });
+  const following = listen.state.mode === "follow" && (listen.state.phase === "listening" || listen.state.phase === "starting");
 
   const openResult = (itemId: string, blockId: string | null) => {
     setSheet(null);
@@ -133,6 +138,11 @@ export function App() {
           <span className="dc-main">{dayChip}</span>
           <span className="dc-sub">{copticDateLabel(day.coptic, settings.uiLang)}</span>
         </button>
+        <button className={`icon-btn${following ? " live" : ""}`} onClick={() => setSheet("listen")} aria-label={t.listen}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3" />
+          </svg>
+        </button>
         <button className="icon-btn" onClick={() => setSheet("search")} aria-label={t.search}>
           <svg viewBox="0 0 24 24" aria-hidden>
             <circle cx="11" cy="11" r="6.5" />
@@ -182,7 +192,10 @@ export function App() {
           </svg>
         </button>
         <button className="fb-now" onClick={() => (currentId ? scrollToItem(currentId) : go(1))}>
-          <span className="fb-label">{t.nowAt}</span>
+          <span className="fb-label">
+            {following && <span className="live-dot" aria-hidden />}
+            {following ? t.following : t.nowAt}
+          </span>
           <span className="fb-title">{current ? ctx.L(current.item.title) : "—"}</span>
         </button>
         <button className="fb-btn" onClick={() => go(1)} aria-label={t.next}>
@@ -204,6 +217,26 @@ export function App() {
       />
       <SettingsSheet open={sheet === "settings"} onClose={() => setSheet(null)} />
       <DaySheet open={sheet === "day"} onClose={() => setSheet(null)} />
+      {listen.state.ask && (
+        <div className="ask-banner" role="status">
+          <span>
+            {t.areWeAt} <strong>{(() => { const p = placed.find((x) => x.item.id === listen.state.ask); return p ? ctx.L(p.item.title) : ""; })()}</strong>?
+          </span>
+          <button className="btn" onClick={() => { select(listen.state.ask!, true); listen.dismissAsk(); }}>{t.yes}</button>
+          <button className="btn ghost-inline" onClick={listen.dismissAsk}>{t.no}</button>
+        </div>
+      )}
+      <ListenSheet
+        open={sheet === "listen"}
+        onClose={() => setSheet(null)}
+        listen={listen}
+        placed={placed}
+        currentId={currentId}
+        onGo={(id) => {
+          setSheet(null);
+          select(id, true);
+        }}
+      />
       <SearchSheet open={sheet === "search"} onClose={() => setSheet(null)} liturgy={liturgy} onOpenResult={openResult} />
     </AppContext.Provider>
   );
