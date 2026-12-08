@@ -47,6 +47,7 @@ export function ListenSheet({ open, onClose, listen, placed, currentId, onGo }: 
                 { value: "en", label: t.massEnglish },
               ]}
             />
+            <p className="fine">{t.copticNote}</p>
           </div>
           {!active && <Toggle id="anywhere" label={t.notSure} checked={anywhere} onChange={setAnywhere} />}
 

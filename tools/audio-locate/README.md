@@ -67,3 +67,15 @@ Direct audio matching (`audio_match.py`, `hymn_id.py`, 22 people's hymns × 2–
 - Pitch contour + DTW: 20 s → 19% / nearby 41% (top-3 67%); 40 s → 24% / nearby 38% (top-3 72%).
 - Conclusion: a real but weak signal; useful only as extra evidence during chanted Coptic hymns, and needs a
   reference recording per hymn shipped with the app.
+
+## Experiment 3 (Dec 2026): Coptic chanted in an English Mass
+
+Tried matching what an English recognizer writes for Coptic ("Aayi Shorim Enubin…", "A-Gaios esheros")
+against the app's Coptic text by sound: Arabic and Latin letters folded into shared consonant classes,
+then 3–5-gram or Smith–Waterman alignment, using only heard words the app doesn't know as English.
+
+- On the English recording it changed the top part in 10 of 331 clips: 1 better, 9 worse; listen-until-confident
+  unchanged (Coptic-heavy tracks: 49% answered / 70% right either way).
+- Cause: on chant, the English recognizer mostly invents English ("O my Lord, O my Lord…"), not Coptic-like sounds.
+- Decision: not shipped. Modes are "Coptic & Arabic" and "Coptic & English"; chanted Coptic is followed by
+  order between the Arabic/English parts that are recognized (belief tracker).
