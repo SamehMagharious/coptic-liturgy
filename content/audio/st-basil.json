@@ -1,0 +1,26 @@
+{
+ "liturgy": "st-basil",
+ "cantors": {
+  "ayad": {
+   "en": "Cantor Ibrahim Ayad",
+   "ar": "المعلم إبراهيم عياد"
+  }
+ },
+ "credit": {
+  "en": "Recordings from tasbeha.org",
+  "ar": "التسجيلات من موقع tasbeha.org"
+ },
+ "recordings": [
+  {
+   "id": "tai-shori.ayad",
+   "item": "tai-shori",
+   "cantor": "ayad",
+   "src": "audio/st-basil/tai-shori.ayad.m4a",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/03.Tai-shori.mp3",
+   "duration": 206.03,
+   "bytes": 1280917,
+   "cuesSource": "auto",
+   "cues": []
+  }
+ ]
+}
