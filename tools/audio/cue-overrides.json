@@ -1,0 +1,75 @@
+{
+ "deacon-response-offertory.ayad": {
+  "roles": [
+   "deacon",
+   "people"
+  ]
+ },
+ "reconciliation.ayad": {
+  "roles": [
+   "deacon",
+   "people"
+  ]
+ },
+ "axion.ayad": {
+  "roles": [
+   "deacon",
+   "people"
+  ]
+ },
+ "epiclesis.ayad": {
+  "roles": [
+   "deacon",
+   "people"
+  ]
+ },
+ "int-peace.ayad": {
+  "blocks": [
+   "b0330",
+   "b0331"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-fathers.ayad": {
+  "blocks": [
+   "b0334",
+   "b0335"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-place.ayad": {
+  "blocks": [
+   "b0340",
+   "b0341"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-waters.ayad": {
+  "blocks": [
+   "b0346",
+   "b0347"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-seeds.ayad": {
+  "blocks": [
+   "b0349",
+   "b0350"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-airs.ayad": {
+  "blocks": [
+   "b0352",
+   "b0353"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ },
+ "int-oblations.ayad": {
+  "blocks": [
+   "b0359",
+   "b0360"
+  ],
+  "note": "Deacon_Responses track has only the deacon's first call; + Kyrie track"
+ }
+}

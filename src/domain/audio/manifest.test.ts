@@ -40,7 +40,8 @@ describe("audio manifest (st-basil)", () => {
       for (const c of r.cues) {
         const b = item.blocks.find((x) => x.id === c.block);
         expect(b?.type, `${r.id} ${c.block}`).toBe("text");
-        if (b?.type === "text") expect(c.line, `${r.id} ${c.block}`).toBeLessThan(splitLines(b.copAr).length);
+        if (b?.type === "text")
+          expect(c.line, `${r.id} ${c.block}`).toBeLessThan(splitLines(c.lang === "ar" ? b.ar : b.copAr).length);
         expect(c.t, r.id).toBeGreaterThanOrEqual(last);
         expect(c.t, r.id).toBeLessThanOrEqual(r.duration);
         last = c.t;

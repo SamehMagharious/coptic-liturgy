@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Item } from "../domain/content/schema";
 import type { AudioManifest, Cue, Recording } from "../domain/audio/schema";
 import { loadAudioManifest, recordingsFor } from "../domain/audio/repository";
-import { cueIndexAt, effectiveCues, itemLines, markNext, mergeDraft, timeOfLine, type ItemLine, type LineRef } from "../domain/audio/cues";
+import { cueIndexAt, effectiveCues, itemLines, lineKey, markNext, mergeDraft, timeOfLine, type ItemLine, type LineRef } from "../domain/audio/cues";
 import { player, type PlayerState } from "../platform/audio";
 import { timingsStore, useSavedTimings } from "../state/timings";
 
@@ -119,9 +119,9 @@ export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; e
     () => -1,
   );
   const cueRaw = cues && idx >= 0 ? cues[idx]! : null;
-  const cueKey = cueRaw ? `${cueRaw.block}#${cueRaw.line}` : "";
+  const cueKey = cueRaw ? lineKey(cueRaw) : "";
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const cue = useMemo<LineRef | null>(() => (cueRaw ? { block: cueRaw.block, line: cueRaw.line } : null), [cueKey]);
+  const cue = useMemo<LineRef | null>(() => (cueRaw ? { block: cueRaw.block, line: cueRaw.line, lang: cueRaw.lang ?? "cop" } : null), [cueKey]);
 
   const seekLine = useCallback(
     (ref: LineRef) => {
@@ -210,7 +210,7 @@ export function useAutoScroll(cue: LineRef | null, enabled: boolean) {
   }, []);
   useEffect(() => {
     if (!enabled || !cue || Date.now() - lastUser.current < 4000) return;
-    const el = document.querySelector<HTMLElement>(`[data-line="${CSS.escape(`${cue.block}#${cue.line}`)}"]`);
+    const el = document.querySelector<HTMLElement>(`[data-line="${CSS.escape(lineKey(cue))}"]`);
     if (!el) return;
     const r = el.getBoundingClientRect();
     const top = 56 + 60; // app bar + section header

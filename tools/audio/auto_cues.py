@@ -235,6 +235,8 @@ def covered_lines(rec: dict, item: dict, lines: dict, overrides: dict):
     if "blocks" in ov:
         wanted = set(ov["blocks"])
         chosen = [b for b in text_blocks if b["id"] in wanted]
+    elif "roles" in ov:
+        chosen = [b for b in text_blocks if b["role"] in ov["roles"]] or text_blocks
     elif (role := collection_role(rec.get("origin") or "")) is not None:
         chosen = [b for b in text_blocks if b["role"] == role] or text_blocks
     else:

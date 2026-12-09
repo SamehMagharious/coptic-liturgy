@@ -5,10 +5,18 @@ import type { Item } from "../content/schema";
 import { splitLines } from "./lines";
 import type { Cue } from "./schema";
 
+export type CueLang = "cop" | "ar";
+
 export interface LineRef {
   block: string;
   line: number;
+  /** Which column: Coptic (default) or Arabic. */
+  lang?: CueLang;
 }
+
+export const langOf = (r: { lang?: CueLang }): CueLang => r.lang ?? "cop";
+/** DOM key of a line span: "<block>#<line>" for Coptic, "<block>#ar#<line>" for Arabic. */
+export const lineKey = (r: LineRef) => (langOf(r) === "ar" ? `${r.block}#ar#${r.line}` : `${r.block}#${r.line}`);
 
 export interface ItemLine extends LineRef {
   text: string;
@@ -25,7 +33,7 @@ export function itemLines(item: Item): ItemLine[] {
 }
 
 export const sameLine = (a: LineRef | null | undefined, b: LineRef | null | undefined) =>
-  !!a && !!b && a.block === b.block && a.line === b.line;
+  !!a && !!b && a.block === b.block && a.line === b.line && langOf(a) === langOf(b);
 
 /** Index of the last cue starting at or before t (cues sorted by t), or -1. */
 export function cueIndexAt(cues: readonly Cue[], t: number): number {
@@ -75,7 +83,7 @@ export function mergeDraft(lines: readonly LineRef[], draft: readonly Cue[], bas
   const last = draft[draft.length - 1]!;
   const lastIdx = lines.findIndex((l) => sameLine(l, last));
   const later = new Set(lines.slice(lastIdx + 1).map((l) => `${l.block}#${l.line}`));
-  const rest = base.filter((c) => c.t > last.t && later.has(`${c.block}#${c.line}`));
+  const rest = base.filter((c) => c.t > last.t && (langOf(c) === "ar" || later.has(`${c.block}#${c.line}`)));
   return sortCues([...draft, ...rest]);
 }
 

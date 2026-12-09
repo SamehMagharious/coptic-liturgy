@@ -22,17 +22,17 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 8.65,
+     "t": 8.62,
      "block": "b0044",
      "line": 0
     },
     {
-     "t": 76.96,
+     "t": 40.4,
      "block": "b0044",
      "line": 1
     },
     {
-     "t": 119.43,
+     "t": 96.34,
      "block": "b0044",
      "line": 2
     }
@@ -49,17 +49,17 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.57,
+     "t": 4.12,
      "block": "b0050",
      "line": 0
     },
     {
-     "t": 16.24,
+     "t": 20.72,
      "block": "b0050",
      "line": 1
     },
     {
-     "t": 27.54,
+     "t": 25.98,
      "block": "b0050",
      "line": 2
     }
@@ -76,27 +76,27 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 10.9,
+     "t": 11.3,
      "block": "b0051",
      "line": 0
     },
     {
-     "t": 31.82,
+     "t": 31.84,
      "block": "b0051",
      "line": 1
     },
     {
-     "t": 41.22,
+     "t": 44.84,
      "block": "b0051",
      "line": 2
     },
     {
-     "t": 55.11,
+     "t": 50.34,
      "block": "b0051",
      "line": 3
     },
     {
-     "t": 65.82,
+     "t": 58.9,
      "block": "b0051",
      "line": 4
     }
@@ -113,22 +113,22 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 13.62,
+     "t": 13.72,
      "block": "b0052",
      "line": 0
     },
     {
-     "t": 35.06,
+     "t": 27.84,
      "block": "b0052",
      "line": 1
     },
     {
-     "t": 53.85,
+     "t": 47.78,
      "block": "b0052",
      "line": 2
     },
     {
-     "t": 71.01,
+     "t": 60.96,
      "block": "b0052",
      "line": 3
     }
@@ -140,149 +140,164 @@
    "cantor": "ayad",
    "src": "audio/st-basil/deacon-response-offertory.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/02.One_is_the_holy.2134.mp3",
-   "duration": 229.18,
-   "bytes": 5161847,
+   "duration": 233.72,
+   "bytes": 7480093,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.0,
+     "t": 43.32,
      "block": "b0063",
      "line": 0
     },
     {
-     "t": 12.9,
+     "t": 49.68,
      "block": "b0063",
      "line": 1
     },
     {
-     "t": 18.84,
+     "t": 56.7,
      "block": "b0063",
      "line": 2
     },
     {
-     "t": 31.26,
+     "t": 69.32,
      "block": "b0063",
      "line": 3
     },
     {
-     "t": 38.17,
+     "t": 75.7,
      "block": "b0063",
      "line": 4
     },
     {
-     "t": 46.03,
+     "t": 83.06,
      "block": "b0063",
      "line": 5
     },
     {
-     "t": 57.13,
+     "t": 89.9,
      "block": "b0063",
      "line": 6
     },
     {
-     "t": 67.14,
+     "t": 91.54,
      "block": "b0065",
      "line": 0
     },
     {
-     "t": 69.28,
+     "t": 91.74,
      "block": "b0065",
      "line": 1
     },
     {
-     "t": 71.37,
+     "t": 91.94,
      "block": "b0065",
      "line": 2
-    },
-    {
-     "t": 73.46,
-     "block": "b0065",
-     "line": 3
-    },
-    {
-     "t": 85.26,
-     "block": "b0065",
-     "line": 4
     },
     {
      "t": 92.14,
      "block": "b0065",
+     "line": 3
+    },
+    {
+     "t": 93.18,
+     "block": "b0065",
+     "line": 4
+    },
+    {
+     "t": 93.76,
+     "block": "b0065",
      "line": 5
     },
     {
-     "t": 99.34,
+     "t": 95.08,
      "block": "b0065",
      "line": 6
     },
     {
-     "t": 109.79,
+     "t": 98.16,
      "block": "b0065",
      "line": 7
     },
     {
-     "t": 119.11,
+     "t": 99.44,
      "block": "b0065",
      "line": 8
     },
     {
-     "t": 128.15,
+     "t": 103.62,
      "block": "b0065",
      "line": 9
     },
     {
-     "t": 136.21,
+     "t": 110.46,
      "block": "b0065",
      "line": 10
     },
     {
-     "t": 142.65,
+     "t": 113.34,
      "block": "b0065",
      "line": 11
     },
     {
-     "t": 153.73,
+     "t": 117.72,
      "block": "b0065",
      "line": 12
     },
     {
-     "t": 163.04,
+     "t": 125.56,
      "block": "b0065",
      "line": 13
     },
     {
-     "t": 174.04,
+     "t": 136.28,
      "block": "b0065",
      "line": 14
     },
     {
-     "t": 181.59,
+     "t": 143.74,
      "block": "b0065",
      "line": 15
     },
     {
-     "t": 188.57,
+     "t": 153.2,
      "block": "b0065",
      "line": 16
     },
     {
-     "t": 199.07,
+     "t": 162.24,
      "block": "b0065",
      "line": 17
     },
     {
-     "t": 206.0,
+     "t": 166.68,
      "block": "b0065",
      "line": 18
     },
     {
-     "t": 213.01,
+     "t": 183.18,
      "block": "b0065",
      "line": 19
     },
     {
-     "t": 221.35,
+     "t": 191.46,
      "block": "b0065",
      "line": 20
+    },
+    {
+     "t": 200.1,
+     "block": "b0067",
+     "line": 0
+    },
+    {
+     "t": 202.62,
+     "block": "b0067",
+     "line": 1
+    },
+    {
+     "t": 206.04,
+     "block": "b0067",
+     "line": 2
     }
    ]
   },
@@ -297,54 +312,76 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 6.1,
+     "t": 14.92,
      "block": "b0069",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 29.2,
+     "t": 23.78,
      "block": "b0078",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 59.09,
+     "t": 58.02,
      "block": "b0078",
-     "line": 1
+     "line": 1,
+     "lang": "ar"
     },
     {
-     "t": 99.95,
+     "t": 100.04,
      "block": "b0078",
-     "line": 2
+     "line": 2,
+     "lang": "ar"
     },
     {
-     "t": 122.18,
-     "block": "b0078",
-     "line": 3
-    },
-    {
-     "t": 157.9,
-     "block": "b0078",
-     "line": 4
-    },
-    {
-     "t": 193.86,
+     "t": 131.6,
      "block": "b0080",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 213.34,
+     "t": 144.36,
      "block": "b0080",
-     "line": 1
+     "line": 1,
+     "lang": "ar"
     },
     {
-     "t": 242.05,
-     "block": "b0080",
-     "line": 2
+     "t": 179.88,
+     "block": "b0069",
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 270.53,
+     "t": 181.58,
+     "block": "b0078",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 197.38,
+     "block": "b0078",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 219.14,
+     "block": "b0078",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 256.52,
      "block": "b0080",
-     "line": 3
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 276.34,
+     "block": "b0080",
+     "line": 1,
+     "lang": "ar"
     }
    ]
   },
@@ -359,7 +396,7 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.51,
+     "t": 5.44,
      "block": "b0095",
      "line": 0
     }
@@ -376,27 +413,27 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 10.88,
+     "t": 10.82,
      "block": "b0096",
      "line": 0
     },
     {
-     "t": 110.29,
+     "t": 105.56,
      "block": "b0096",
      "line": 1
     },
     {
-     "t": 215.03,
+     "t": 191.52,
      "block": "b0096",
      "line": 2
     },
     {
-     "t": 350.67,
+     "t": 333.26,
      "block": "b0096",
      "line": 3
     },
     {
-     "t": 442.73,
+     "t": 423.58,
      "block": "b0096",
      "line": 4
     }
@@ -410,25 +447,25 @@
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/03.Tai-shori.mp3",
    "duration": 206.05,
    "bytes": 3301667,
-   "cuesSource": "auto",
+   "cuesSource": "manual",
    "cues": [
     {
-     "t": 7.25,
+     "t": 7.39,
      "block": "b0103",
      "line": 0
     },
     {
-     "t": 48.36,
+     "t": 35.18,
      "block": "b0103",
      "line": 1
     },
     {
-     "t": 91.58,
+     "t": 67.51,
      "block": "b0103",
      "line": 2
     },
     {
-     "t": 148.36,
+     "t": 143.54,
      "block": "b0103",
      "line": 3
     }
@@ -445,17 +482,17 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 13.7,
+     "t": 13.62,
      "block": "b0104",
      "line": 0
     },
     {
-     "t": 37.27,
+     "t": 37.3,
      "block": "b0104",
      "line": 1
     },
     {
-     "t": 59.09,
+     "t": 62.48,
      "block": "b0104",
      "line": 2
     }
@@ -472,172 +509,172 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.61,
+     "t": 0.32,
      "block": "b0003",
      "line": 0
     },
     {
-     "t": 20.99,
+     "t": 105.22,
      "block": "b0003",
      "line": 1
     },
     {
-     "t": 42.9,
+     "t": 133.7,
      "block": "b0003",
      "line": 2
     },
     {
-     "t": 61.38,
+     "t": 139.7,
      "block": "b0005",
      "line": 0
     },
     {
-     "t": 81.78,
+     "t": 151.96,
      "block": "b0005",
      "line": 1
     },
     {
-     "t": 107.54,
+     "t": 170.74,
      "block": "b0005",
      "line": 2
     },
     {
-     "t": 127.01,
+     "t": 200.96,
      "block": "b0007",
      "line": 0
     },
     {
-     "t": 155.77,
+     "t": 233.9,
      "block": "b0007",
      "line": 1
     },
     {
-     "t": 176.7,
+     "t": 247.86,
      "block": "b0007",
      "line": 2
     },
     {
-     "t": 197.86,
+     "t": 260.86,
      "block": "b0009",
      "line": 0
     },
     {
-     "t": 217.77,
+     "t": 305.74,
      "block": "b0009",
      "line": 1
     },
     {
-     "t": 247.14,
+     "t": 326.68,
      "block": "b0009",
      "line": 2
     },
     {
-     "t": 265.67,
+     "t": 333.68,
      "block": "b0011",
      "line": 0
     },
     {
-     "t": 286.97,
+     "t": 355.06,
      "block": "b0011",
      "line": 1
     },
     {
-     "t": 313.18,
+     "t": 405.38,
      "block": "b0011",
      "line": 2
     },
     {
-     "t": 331.51,
+     "t": 412.28,
      "block": "b0013",
      "line": 0
     },
     {
-     "t": 352.03,
+     "t": 424.78,
      "block": "b0013",
      "line": 1
     },
     {
-     "t": 381.27,
+     "t": 443.42,
      "block": "b0013",
      "line": 2
     },
     {
-     "t": 398.98,
+     "t": 451.28,
      "block": "b0015",
      "line": 0
     },
     {
-     "t": 423.69,
+     "t": 467.5,
      "block": "b0015",
      "line": 1
     },
     {
-     "t": 444.6,
+     "t": 520.18,
      "block": "b0015",
      "line": 2
     },
     {
-     "t": 465.06,
+     "t": 549.84,
      "block": "b0017",
      "line": 0
     },
     {
-     "t": 484.17,
+     "t": 577.2,
      "block": "b0017",
      "line": 1
     },
     {
-     "t": 514.02,
+     "t": 586.8,
      "block": "b0017",
      "line": 2
     },
     {
-     "t": 532.77,
+     "t": 597.6,
      "block": "b0017",
      "line": 3
     },
     {
-     "t": 550.9,
+     "t": 604.0,
      "block": "b0019",
      "line": 0
     },
     {
-     "t": 573.59,
+     "t": 617.18,
      "block": "b0019",
      "line": 1
     },
     {
-     "t": 596.92,
+     "t": 633.22,
      "block": "b0019",
      "line": 2
     },
     {
-     "t": 617.22,
+     "t": 641.04,
      "block": "b0021",
      "line": 0
     },
     {
-     "t": 634.42,
+     "t": 649.96,
      "block": "b0021",
      "line": 1
     },
     {
-     "t": 655.09,
+     "t": 660.0,
      "block": "b0021",
      "line": 2
     },
     {
-     "t": 672.62,
+     "t": 686.14,
      "block": "b0023",
      "line": 0
     },
     {
-     "t": 693.35,
+     "t": 704.26,
      "block": "b0023",
      "line": 1
     },
     {
-     "t": 716.75,
+     "t": 717.12,
      "block": "b0023",
      "line": 2
     }
@@ -654,27 +691,27 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.0,
+     "t": 0.42,
      "block": "b0112",
      "line": 0
     },
     {
-     "t": 21.01,
+     "t": 15.14,
      "block": "b0112",
      "line": 1
     },
     {
-     "t": 41.17,
+     "t": 32.6,
      "block": "b0112",
      "line": 2
     },
     {
-     "t": 61.98,
+     "t": 72.12,
      "block": "b0112",
      "line": 3
     },
     {
-     "t": 78.21,
+     "t": 82.58,
      "block": "b0112",
      "line": 4
     }
@@ -691,97 +728,97 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 9.11,
+     "t": 9.16,
      "block": "b0114",
      "line": 0
     },
     {
-     "t": 74.0,
+     "t": 81.02,
      "block": "b0114",
      "line": 1
     },
     {
-     "t": 120.69,
+     "t": 148.06,
      "block": "b0114",
      "line": 2
     },
     {
-     "t": 167.62,
+     "t": 164.24,
      "block": "b0114",
      "line": 3
     },
     {
-     "t": 215.5,
+     "t": 236.74,
      "block": "b0114",
      "line": 4
     },
     {
-     "t": 248.59,
+     "t": 247.82,
      "block": "b0114",
      "line": 5
     },
     {
-     "t": 293.29,
+     "t": 314.92,
      "block": "b0114",
      "line": 6
     },
     {
-     "t": 329.56,
+     "t": 325.84,
      "block": "b0114",
      "line": 7
     },
     {
-     "t": 381.68,
+     "t": 391.28,
      "block": "b0114",
      "line": 8
     },
     {
-     "t": 414.64,
+     "t": 403.12,
      "block": "b0114",
      "line": 9
     },
     {
-     "t": 445.41,
+     "t": 413.48,
      "block": "b0114",
      "line": 10
     },
     {
-     "t": 488.09,
+     "t": 481.48,
      "block": "b0114",
      "line": 11
     },
     {
-     "t": 546.46,
+     "t": 499.08,
      "block": "b0114",
      "line": 12
     },
     {
-     "t": 607.84,
+     "t": 563.72,
      "block": "b0114",
      "line": 13
     },
     {
-     "t": 670.95,
+     "t": 589.46,
      "block": "b0114",
      "line": 14
     },
     {
-     "t": 722.56,
+     "t": 665.12,
      "block": "b0114",
      "line": 15
     },
     {
-     "t": 779.33,
+     "t": 677.14,
      "block": "b0114",
      "line": 16
     },
     {
-     "t": 819.83,
+     "t": 747.92,
      "block": "b0116",
      "line": 0
     },
     {
-     "t": 907.21,
+     "t": 818.5,
      "block": "b0118",
      "line": 0
     }
@@ -798,27 +835,27 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.69,
+     "t": 0.58,
      "block": "b0129",
      "line": 0
     },
     {
-     "t": 115.46,
+     "t": 283.52,
      "block": "b0129",
      "line": 1
     },
     {
-     "t": 225.61,
+     "t": 411.48,
      "block": "b0131",
      "line": 0
     },
     {
-     "t": 333.77,
+     "t": 475.14,
      "block": "b0131",
      "line": 1
     },
     {
-     "t": 443.6,
+     "t": 509.76,
      "block": "b0131",
      "line": 2
     }
@@ -835,82 +872,82 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.75,
+     "t": 1.4,
      "block": "b0144",
      "line": 0
     },
     {
-     "t": 5.45,
+     "t": 3.42,
      "block": "b0144",
      "line": 1
     },
     {
-     "t": 9.78,
+     "t": 6.62,
      "block": "b0144",
      "line": 2
     },
     {
-     "t": 20.47,
+     "t": 19.1,
      "block": "b0144",
      "line": 3
     },
     {
-     "t": 29.44,
+     "t": 29.52,
      "block": "b0145",
      "line": 0
     },
     {
-     "t": 33.31,
+     "t": 32.34,
      "block": "b0145",
      "line": 1
     },
     {
-     "t": 37.55,
+     "t": 35.82,
      "block": "b0145",
      "line": 2
     },
     {
-     "t": 48.1,
+     "t": 47.76,
      "block": "b0145",
      "line": 3
     },
     {
-     "t": 57.21,
+     "t": 57.28,
      "block": "b0146",
      "line": 0
     },
     {
-     "t": 61.14,
+     "t": 60.42,
      "block": "b0146",
      "line": 1
     },
     {
-     "t": 65.2,
+     "t": 63.7,
      "block": "b0146",
      "line": 2
     },
     {
-     "t": 78.71,
+     "t": 79.44,
      "block": "b0146",
      "line": 3
     },
     {
-     "t": 92.78,
+     "t": 92.76,
      "block": "b0147",
      "line": 0
     },
     {
-     "t": 99.88,
+     "t": 102.64,
      "block": "b0147",
      "line": 1
     },
     {
-     "t": 109.4,
+     "t": 113.34,
      "block": "b0147",
      "line": 2
     },
     {
-     "t": 119.28,
+     "t": 120.46,
      "block": "b0147",
      "line": 3
     }
@@ -927,52 +964,152 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 3.48,
+     "t": 3.52,
      "block": "b0166",
      "line": 0
     },
     {
-     "t": 50.35,
+     "t": 29.84,
      "block": "b0166",
      "line": 1
     },
     {
-     "t": 70.96,
+     "t": 37.08,
      "block": "b0166",
      "line": 2
     },
     {
-     "t": 94.79,
+     "t": 55.54,
      "block": "b0166",
      "line": 3
     },
     {
-     "t": 123.52,
+     "t": 62.3,
      "block": "b0166",
      "line": 4
     },
     {
-     "t": 153.31,
+     "t": 68.62,
      "block": "b0166",
      "line": 5
     },
     {
-     "t": 180.44,
+     "t": 76.2,
      "block": "b0166",
      "line": 6
     },
     {
-     "t": 212.44,
+     "t": 83.54,
      "block": "b0166",
      "line": 7
     },
     {
-     "t": 246.98,
+     "t": 89.0,
      "block": "b0166",
      "line": 8
     },
     {
-     "t": 272.48,
+     "t": 94.12,
+     "block": "b0166",
+     "line": 9
+    },
+    {
+     "t": 99.62,
+     "block": "b0166",
+     "line": 0
+    },
+    {
+     "t": 114.02,
+     "block": "b0166",
+     "line": 1
+    },
+    {
+     "t": 115.58,
+     "block": "b0166",
+     "line": 2
+    },
+    {
+     "t": 128.22,
+     "block": "b0166",
+     "line": 3
+    },
+    {
+     "t": 134.88,
+     "block": "b0166",
+     "line": 4
+    },
+    {
+     "t": 144.04,
+     "block": "b0166",
+     "line": 5
+    },
+    {
+     "t": 154.06,
+     "block": "b0166",
+     "line": 6
+    },
+    {
+     "t": 163.02,
+     "block": "b0166",
+     "line": 7
+    },
+    {
+     "t": 187.76,
+     "block": "b0166",
+     "line": 8
+    },
+    {
+     "t": 195.0,
+     "block": "b0166",
+     "line": 9
+    },
+    {
+     "t": 203.78,
+     "block": "b0166",
+     "line": 0
+    },
+    {
+     "t": 219.12,
+     "block": "b0166",
+     "line": 1
+    },
+    {
+     "t": 225.42,
+     "block": "b0166",
+     "line": 2
+    },
+    {
+     "t": 229.42,
+     "block": "b0166",
+     "line": 3
+    },
+    {
+     "t": 238.5,
+     "block": "b0166",
+     "line": 4
+    },
+    {
+     "t": 248.16,
+     "block": "b0166",
+     "line": 5
+    },
+    {
+     "t": 258.84,
+     "block": "b0166",
+     "line": 6
+    },
+    {
+     "t": 267.84,
+     "block": "b0166",
+     "line": 7
+    },
+    {
+     "t": 278.92,
+     "block": "b0166",
+     "line": 8
+    },
+    {
+     "t": 286.0,
      "block": "b0166",
      "line": 9
     }
@@ -989,19 +1126,37 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 9.26,
+     "t": 2.58,
      "block": "b0170",
      "line": 0
     },
     {
-     "t": 18.57,
+     "t": 9.16,
      "block": "b0177",
      "line": 0
     },
     {
-     "t": 32.13,
+     "t": 15.44,
      "block": "b0177",
      "line": 1
+    },
+    {
+     "t": 28.36,
+     "block": "b0170",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 30.3,
+     "block": "b0177",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 34.36,
+     "block": "b0177",
+     "line": 1,
+     "lang": "ar"
     }
    ]
   },
@@ -1016,19 +1171,55 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 3.06,
+     "t": 2.4,
      "block": "b0184",
      "line": 0
     },
     {
-     "t": 52.45,
+     "t": 10.78,
      "block": "b0184",
      "line": 1
     },
     {
-     "t": 115.69,
+     "t": 27.66,
      "block": "b0184",
      "line": 2
+    },
+    {
+     "t": 60.32,
+     "block": "b0184",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 66.5,
+     "block": "b0184",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 81.44,
+     "block": "b0184",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 113.28,
+     "block": "b0184",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 119.04,
+     "block": "b0184",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 134.62,
+     "block": "b0184",
+     "line": 2,
+     "lang": "ar"
     }
    ]
   },
@@ -1043,22 +1234,22 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 2.98,
+     "t": 2.18,
      "block": "b0193",
      "line": 0
     },
     {
-     "t": 11.05,
+     "t": 9.8,
      "block": "b0193",
      "line": 1
     },
     {
-     "t": 17.47,
+     "t": 18.92,
      "block": "b0207",
      "line": 0
     },
     {
-     "t": 26.48,
+     "t": 24.1,
      "block": "b0207",
      "line": 1
     }
@@ -1070,24 +1261,27 @@
    "cantor": "ayad",
    "src": "audio/st-basil/reconciliation.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/02.Reconciliation_Prayer.2143.mp3",
-   "duration": 99.67,
-   "bytes": 2151420,
+   "duration": 102.9,
+   "bytes": 3293802,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 22.13,
+     "t": 21.26,
      "block": "b0220",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 52.11,
-     "block": "b0224",
-     "line": 0
+     "t": 24.58,
+     "block": "b0221",
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 78.17,
+     "t": 29.56,
      "block": "b0224",
-     "line": 1
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1102,79 +1296,133 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.02,
+     "t": 9.04,
      "block": "b0228",
      "line": 0
     },
     {
-     "t": 88.56,
+     "t": 57.24,
      "block": "b0228",
      "line": 1
     },
     {
-     "t": 179.44,
+     "t": 88.68,
      "block": "b0228",
      "line": 2
     },
     {
-     "t": 272.43,
+     "t": 139.36,
      "block": "b0228",
      "line": 3
     },
     {
-     "t": 344.95,
+     "t": 171.02,
      "block": "b0228",
      "line": 4
     },
     {
-     "t": 434.38,
+     "t": 205.1,
      "block": "b0228",
      "line": 5
     },
     {
-     "t": 511.28,
+     "t": 231.62,
      "block": "b0228",
      "line": 6
     },
     {
-     "t": 593.67,
+     "t": 248.28,
      "block": "b0228",
      "line": 7
     },
     {
-     "t": 673.68,
+     "t": 302.04,
      "block": "b0228",
      "line": 8
     },
     {
-     "t": 757.09,
+     "t": 327.02,
      "block": "b0228",
      "line": 9
     },
     {
-     "t": 874.01,
+     "t": 393.32,
      "block": "b0228",
      "line": 10
     },
     {
-     "t": 941.49,
+     "t": 408.84,
      "block": "b0228",
      "line": 11
     },
     {
-     "t": 1016.92,
+     "t": 424.14,
      "block": "b0228",
      "line": 12
     },
     {
-     "t": 1094.46,
+     "t": 452.06,
      "block": "b0228",
      "line": 13
     },
     {
-     "t": 1158.83,
+     "t": 479.58,
      "block": "b0228",
      "line": 14
+    },
+    {
+     "t": 565.04,
+     "block": "b0228",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 726.24,
+     "block": "b0228",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 814.46,
+     "block": "b0228",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 846.24,
+     "block": "b0228",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 898.34,
+     "block": "b0228",
+     "line": 4,
+     "lang": "ar"
+    },
+    {
+     "t": 984.26,
+     "block": "b0228",
+     "line": 5,
+     "lang": "ar"
+    },
+    {
+     "t": 1045.54,
+     "block": "b0228",
+     "line": 6,
+     "lang": "ar"
+    },
+    {
+     "t": 1081.82,
+     "block": "b0228",
+     "line": 7,
+     "lang": "ar"
+    },
+    {
+     "t": 1127.98,
+     "block": "b0228",
+     "line": 8,
+     "lang": "ar"
     }
    ]
   },
@@ -1189,152 +1437,152 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.5,
+     "t": 4.52,
      "block": "b0229",
      "line": 0
     },
     {
-     "t": 10.62,
+     "t": 17.18,
      "block": "b0229",
      "line": 1
     },
     {
-     "t": 17.28,
+     "t": 26.68,
      "block": "b0229",
      "line": 2
     },
     {
-     "t": 22.29,
+     "t": 31.76,
      "block": "b0229",
      "line": 3
     },
     {
-     "t": 27.37,
+     "t": 39.4,
      "block": "b0230",
      "line": 0
     },
     {
-     "t": 33.59,
+     "t": 46.96,
      "block": "b0230",
      "line": 1
     },
     {
-     "t": 40.18,
+     "t": 53.56,
      "block": "b0232",
      "line": 0
     },
     {
-     "t": 48.61,
+     "t": 55.76,
      "block": "b0232",
      "line": 1
     },
     {
-     "t": 51.86,
+     "t": 55.98,
      "block": "b0232",
      "line": 2
     },
     {
-     "t": 57.22,
+     "t": 56.7,
      "block": "b0232",
      "line": 3
     },
     {
-     "t": 65.39,
+     "t": 57.62,
      "block": "b0232",
      "line": 4
     },
     {
-     "t": 70.64,
+     "t": 59.64,
      "block": "b0232",
      "line": 5
     },
     {
-     "t": 81.24,
+     "t": 63.58,
      "block": "b0232",
      "line": 6
     },
     {
-     "t": 84.95,
+     "t": 64.98,
      "block": "b0232",
      "line": 7
     },
     {
-     "t": 89.41,
+     "t": 66.04,
      "block": "b0232",
      "line": 8
     },
     {
-     "t": 94.54,
+     "t": 70.18,
      "block": "b0232",
      "line": 9
     },
     {
-     "t": 100.95,
+     "t": 71.28,
      "block": "b0232",
      "line": 10
     },
     {
-     "t": 105.67,
+     "t": 72.56,
      "block": "b0232",
      "line": 11
     },
     {
-     "t": 110.98,
+     "t": 76.7,
      "block": "b0232",
      "line": 12
     },
     {
-     "t": 117.15,
+     "t": 88.02,
      "block": "b0232",
      "line": 13
     },
     {
-     "t": 122.78,
+     "t": 92.12,
      "block": "b0232",
      "line": 14
     },
     {
-     "t": 128.89,
+     "t": 102.8,
      "block": "b0232",
      "line": 15
     },
     {
-     "t": 132.56,
+     "t": 110.58,
      "block": "b0232",
      "line": 16
     },
     {
-     "t": 137.16,
+     "t": 137.22,
      "block": "b0232",
      "line": 17
     },
     {
-     "t": 141.12,
+     "t": 141.88,
      "block": "b0232",
      "line": 18
     },
     {
-     "t": 147.28,
+     "t": 146.82,
      "block": "b0232",
      "line": 19
     },
     {
-     "t": 151.05,
+     "t": 149.76,
      "block": "b0232",
      "line": 20
     },
     {
-     "t": 156.87,
+     "t": 152.64,
      "block": "b0232",
      "line": 21
     },
     {
-     "t": 159.96,
+     "t": 157.64,
      "block": "b0232",
      "line": 22
     },
     {
-     "t": 167.49,
+     "t": 169.32,
      "block": "b0232",
      "line": 23
     }
@@ -1351,34 +1599,28 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.01,
+     "t": 1.44,
      "block": "b0233",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 51.31,
+     "t": 156.8,
      "block": "b0233",
-     "line": 1
+     "line": 1,
+     "lang": "ar"
     },
     {
-     "t": 99.57,
+     "t": 168.78,
      "block": "b0233",
-     "line": 2
+     "line": 2,
+     "lang": "ar"
     },
     {
-     "t": 144.1,
+     "t": 184.06,
      "block": "b0233",
-     "line": 3
-    },
-    {
-     "t": 176.69,
-     "block": "b0233",
-     "line": 4
-    },
-    {
-     "t": 220.23,
-     "block": "b0233",
-     "line": 5
+     "line": 3,
+     "lang": "ar"
     }
    ]
   },
@@ -1388,24 +1630,45 @@
    "cantor": "ayad",
    "src": "audio/st-basil/axion.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/15.Anaphora-Amen.mp3",
-   "duration": 129.1,
-   "bytes": 2572063,
+   "duration": 122.28,
+   "bytes": 3913965,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.07,
+     "t": 15.18,
      "block": "b0236",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 38.58,
+     "t": 52.02,
      "block": "b0239",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 82.61,
+     "t": 63.02,
      "block": "b0242",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 74.8,
+     "block": "b0244",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 100.58,
+     "block": "b0246",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 118.16,
+     "block": "b0248",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1420,49 +1683,91 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.51,
+     "t": 4.68,
      "block": "b0249",
      "line": 0
     },
     {
-     "t": 101.12,
+     "t": 73.38,
      "block": "b0249",
      "line": 1
     },
     {
-     "t": 200.38,
+     "t": 116.9,
      "block": "b0249",
      "line": 2
     },
     {
-     "t": 295.74,
+     "t": 150.58,
      "block": "b0249",
      "line": 3
     },
     {
-     "t": 389.43,
+     "t": 190.72,
      "block": "b0249",
      "line": 4
     },
     {
-     "t": 534.51,
+     "t": 265.72,
      "block": "b0249",
      "line": 5
     },
     {
-     "t": 590.45,
+     "t": 306.52,
      "block": "b0249",
      "line": 6
     },
     {
-     "t": 671.19,
+     "t": 339.82,
      "block": "b0251",
      "line": 0
     },
     {
-     "t": 728.74,
+     "t": 369.0,
      "block": "b0253",
      "line": 0
+    },
+    {
+     "t": 397.1,
+     "block": "b0249",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 480.34,
+     "block": "b0249",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 541.22,
+     "block": "b0249",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 589.26,
+     "block": "b0249",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 644.68,
+     "block": "b0249",
+     "line": 4,
+     "lang": "ar"
+    },
+    {
+     "t": 733.32,
+     "block": "b0251",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 778.3,
+     "block": "b0253",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1474,27 +1779,57 @@
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/14.Ni-sherubim.mp3",
    "duration": 195.5,
    "bytes": 3132811,
-   "cuesSource": "auto",
+   "cuesSource": "manual",
    "cues": [
     {
-     "t": 0.33,
+     "t": 0.82,
      "block": "b0254",
      "line": 0
     },
     {
-     "t": 35.36,
+     "t": 10.57,
      "block": "b0254",
      "line": 1
     },
     {
-     "t": 93.43,
+     "t": 23.18,
      "block": "b0254",
      "line": 2
     },
     {
-     "t": 145.0,
+     "t": 47.4,
      "block": "b0254",
      "line": 3
+    },
+    {
+     "t": 84.44,
+     "block": "b0254",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 93.46,
+     "block": "b0254",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 118.48,
+     "block": "b0254",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 141.8,
+     "block": "b0254",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 162.46,
+     "block": "b0254",
+     "line": 4,
+     "lang": "ar"
     }
    ]
   },
@@ -1509,9 +1844,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.21,
+     "t": 0.28,
      "block": "b0262",
      "line": 0
+    },
+    {
+     "t": 26.64,
+     "block": "b0262",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1526,9 +1867,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.13,
+     "t": 0.14,
      "block": "b0264",
      "line": 0
+    },
+    {
+     "t": 36.04,
+     "block": "b0264",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1543,9 +1890,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.35,
+     "t": 0.44,
      "block": "b0269",
      "line": 0
+    },
+    {
+     "t": 28.28,
+     "block": "b0269",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1556,18 +1909,30 @@
    "src": "audio/st-basil/signing-bread.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/22.Institution-Body-Pistev-omen.mp3",
    "duration": 109.95,
-   "bytes": 1759652,
+   "bytes": 3519429,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.77,
+     "t": 0.24,
      "block": "b0279",
      "line": 0
     },
     {
-     "t": 67.43,
+     "t": 29.46,
      "block": "b0284",
      "line": 0
+    },
+    {
+     "t": 54.06,
+     "block": "b0279",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 81.22,
+     "block": "b0284",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1578,18 +1943,30 @@
    "src": "audio/st-basil/signing-cup.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/24.Institution-Blood-Ke_Palin_Pistev-omen.mp3",
    "duration": 108.67,
-   "bytes": 1739171,
+   "bytes": 3478479,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.31,
+     "t": 0.28,
      "block": "b0293",
      "line": 0
     },
     {
-     "t": 64.63,
+     "t": 30.36,
      "block": "b0298",
      "line": 0
+    },
+    {
+     "t": 45.38,
+     "block": "b0293",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 69.24,
+     "block": "b0298",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1604,39 +1981,57 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.18,
+     "t": 0.24,
      "block": "b0305",
      "line": 0
     },
     {
-     "t": 27.04,
+     "t": 13.24,
      "block": "b0305",
      "line": 1
     },
     {
-     "t": 59.06,
+     "t": 29.96,
      "block": "b0305",
      "line": 2
     },
     {
-     "t": 86.68,
+     "t": 42.86,
      "block": "b0305",
      "line": 3
     },
     {
-     "t": 102.85,
+     "t": 50.66,
      "block": "b0305",
      "line": 4
     },
     {
-     "t": 112.4,
+     "t": 54.66,
      "block": "b0305",
      "line": 5
     },
     {
-     "t": 142.5,
+     "t": 71.06,
      "block": "b0305",
      "line": 6
+    },
+    {
+     "t": 106.96,
+     "block": "b0305",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 122.0,
+     "block": "b0305",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 144.26,
+     "block": "b0305",
+     "line": 2,
+     "lang": "ar"
     }
    ]
   },
@@ -1646,18 +2041,33 @@
    "cantor": "ayad",
    "src": "audio/st-basil/epiclesis.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/07.Epiclesis.2147.mp3",
-   "duration": 177.89,
-   "bytes": 3467559,
+   "duration": 188.6,
+   "bytes": 6036449,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.11,
+     "t": 0.12,
      "block": "b0307",
      "line": 0
     },
     {
-     "t": 135.43,
+     "t": 34.52,
+     "block": "b0309",
+     "line": 0
+    },
+    {
+     "t": 97.1,
      "block": "b0312",
+     "line": 0
+    },
+    {
+     "t": 119.34,
+     "block": "b0316",
+     "line": 0
+    },
+    {
+     "t": 143.66,
+     "block": "b0322",
      "line": 0
     }
    ]
@@ -1673,9 +2083,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.25,
+     "t": 0.18,
      "block": "b0325",
      "line": 0
+    },
+    {
+     "t": 22.04,
+     "block": "b0325",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1685,19 +2101,42 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-peace.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/08.Litany_for_the_Peace.2148.mp3",
-   "duration": 104.02,
-   "bytes": 2327743,
+   "duration": 106.29,
+   "bytes": 3402474,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 2.95,
+     "t": 2.1,
      "block": "b0330",
      "line": 0
     },
     {
-     "t": 51.65,
+     "t": 22.46,
      "block": "b0330",
      "line": 1
+    },
+    {
+     "t": 43.58,
+     "block": "b0331",
+     "line": 0
+    },
+    {
+     "t": 45.66,
+     "block": "b0330",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 55.48,
+     "block": "b0330",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 95.78,
+     "block": "b0331",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1707,34 +2146,53 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-fathers.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/09.Litany_for_the_Fathers.2149.mp3",
-   "duration": 152.06,
-   "bytes": 3480895,
+   "duration": 154.33,
+   "bytes": 4939730,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 2.51,
+     "t": 1.66,
      "block": "b0334",
      "line": 0
     },
     {
-     "t": 34.88,
+     "t": 17.34,
      "block": "b0334",
      "line": 1
     },
     {
-     "t": 57.23,
+     "t": 28.08,
      "block": "b0334",
      "line": 2
     },
     {
-     "t": 92.03,
-     "block": "b0338",
+     "t": 51.28,
+     "block": "b0335",
      "line": 0
     },
     {
-     "t": 117.69,
-     "block": "b0338",
-     "line": 1
+     "t": 58.24,
+     "block": "b0334",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 79.74,
+     "block": "b0334",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 93.52,
+     "block": "b0334",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 126.64,
+     "block": "b0335",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1744,24 +2202,47 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-place.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/11.Litany_for_the_Place.2151.mp3",
-   "duration": 167.9,
-   "bytes": 3861055,
+   "duration": 170.16,
+   "bytes": 5446295,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.71,
+     "t": 0.56,
      "block": "b0340",
      "line": 0
     },
     {
-     "t": 72.42,
+     "t": 18.16,
      "block": "b0340",
      "line": 1
     },
     {
-     "t": 123.47,
+     "t": 24.56,
      "block": "b0340",
      "line": 2
+    },
+    {
+     "t": 64.08,
+     "block": "b0341",
+     "line": 0
+    },
+    {
+     "t": 81.64,
+     "block": "b0340",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 90.84,
+     "block": "b0340",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 158.46,
+     "block": "b0341",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1776,9 +2257,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.1,
+     "t": 0.18,
      "block": "b0344",
      "line": 0
+    },
+    {
+     "t": 20.9,
+     "block": "b0344",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1788,44 +2275,79 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-waters.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/12.Litany_for_the_Waters.2152.mp3",
-   "duration": 155.93,
-   "bytes": 3573631,
+   "duration": 158.2,
+   "bytes": 5063445,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 7.0,
+     "t": 6.02,
      "block": "b0346",
      "line": 0
     },
     {
-     "t": 27.12,
+     "t": 12.74,
      "block": "b0346",
      "line": 1
     },
     {
-     "t": 44.65,
+     "t": 20.86,
      "block": "b0346",
      "line": 2
     },
     {
-     "t": 69.49,
+     "t": 34.0,
      "block": "b0346",
      "line": 3
     },
     {
-     "t": 97.03,
+     "t": 45.0,
      "block": "b0346",
      "line": 4
     },
     {
-     "t": 117.8,
+     "t": 53.16,
      "block": "b0346",
      "line": 5
     },
     {
-     "t": 141.83,
+     "t": 64.24,
      "block": "b0346",
      "line": 6
+    },
+    {
+     "t": 78.98,
+     "block": "b0347",
+     "line": 0
+    },
+    {
+     "t": 79.92,
+     "block": "b0346",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 89.16,
+     "block": "b0346",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 99.2,
+     "block": "b0346",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 111.42,
+     "block": "b0346",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 132.18,
+     "block": "b0347",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1835,44 +2357,79 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-seeds.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/13.Litany_for_the_Plants.2153.mp3",
-   "duration": 156.36,
-   "bytes": 3583999,
+   "duration": 158.62,
+   "bytes": 5076820,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 6.05,
+     "t": 5.7,
      "block": "b0349",
      "line": 0
     },
     {
-     "t": 22.49,
+     "t": 11.32,
      "block": "b0349",
      "line": 1
     },
     {
-     "t": 39.57,
+     "t": 19.88,
      "block": "b0349",
      "line": 2
     },
     {
-     "t": 60.59,
+     "t": 30.78,
      "block": "b0349",
      "line": 3
     },
     {
-     "t": 92.25,
+     "t": 41.16,
      "block": "b0349",
      "line": 4
     },
     {
-     "t": 110.64,
+     "t": 48.44,
      "block": "b0349",
      "line": 5
     },
     {
-     "t": 137.4,
+     "t": 57.96,
      "block": "b0349",
      "line": 6
+    },
+    {
+     "t": 76.08,
+     "block": "b0350",
+     "line": 0
+    },
+    {
+     "t": 77.62,
+     "block": "b0349",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 87.7,
+     "block": "b0349",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 98.76,
+     "block": "b0349",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 109.8,
+     "block": "b0349",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 132.62,
+     "block": "b0350",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1882,44 +2439,79 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-airs.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/14.Litany_for_the_Fruits.2154.mp3",
-   "duration": 149.23,
-   "bytes": 3412927,
+   "duration": 151.48,
+   "bytes": 4848614,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 7.93,
+     "t": 7.58,
      "block": "b0352",
      "line": 0
     },
     {
-     "t": 28.65,
+     "t": 14.34,
      "block": "b0352",
      "line": 1
     },
     {
-     "t": 48.13,
+     "t": 22.74,
      "block": "b0352",
      "line": 2
     },
     {
-     "t": 67.37,
+     "t": 29.26,
      "block": "b0352",
      "line": 3
     },
     {
-     "t": 87.87,
+     "t": 36.72,
      "block": "b0352",
      "line": 4
     },
     {
-     "t": 104.13,
+     "t": 45.8,
      "block": "b0352",
      "line": 5
     },
     {
-     "t": 130.28,
+     "t": 52.6,
      "block": "b0352",
      "line": 6
+    },
+    {
+     "t": 70.14,
+     "block": "b0353",
+     "line": 0
+    },
+    {
+     "t": 72.08,
+     "block": "b0352",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 83.92,
+     "block": "b0352",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 94.92,
+     "block": "b0352",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 102.72,
+     "block": "b0352",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 125.48,
+     "block": "b0353",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1929,19 +2521,21 @@
    "cantor": "ayad",
    "src": "audio/st-basil/int-oblations.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/15.Litany_for_the_Oblations.2155.mp3",
-   "duration": 95.95,
-   "bytes": 2134207,
+   "duration": 98.22,
+   "bytes": 3144184,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.83,
+     "t": 10.5,
      "block": "b0359",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 58.86,
-     "block": "b0359",
-     "line": 1
+     "t": 75.1,
+     "block": "b0360",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -1956,19 +2550,31 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.91,
+     "t": 5.28,
      "block": "b0365",
      "line": 0
     },
     {
-     "t": 34.34,
+     "t": 12.24,
      "block": "b0365",
      "line": 1
     },
     {
-     "t": 60.77,
+     "t": 19.08,
      "block": "b0365",
      "line": 2
+    },
+    {
+     "t": 41.36,
+     "block": "b0365",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 59.98,
+     "block": "b0365",
+     "line": 1,
+     "lang": "ar"
     }
    ]
   },
@@ -1983,107 +2589,107 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 3.32,
+     "t": 3.28,
      "block": "b0372",
      "line": 0
     },
     {
-     "t": 15.54,
+     "t": 22.22,
      "block": "b0372",
      "line": 1
     },
     {
-     "t": 27.55,
+     "t": 46.22,
      "block": "b0372",
      "line": 2
     },
     {
-     "t": 38.2,
+     "t": 66.92,
      "block": "b0372",
      "line": 3
     },
     {
-     "t": 53.6,
+     "t": 102.38,
      "block": "b0372",
      "line": 4
     },
     {
-     "t": 69.61,
+     "t": 132.26,
      "block": "b0372",
      "line": 5
     },
     {
-     "t": 81.84,
+     "t": 151.46,
      "block": "b0372",
      "line": 6
     },
     {
-     "t": 92.03,
+     "t": 163.38,
      "block": "b0372",
      "line": 7
     },
     {
-     "t": 110.72,
+     "t": 180.42,
      "block": "b0372",
      "line": 8
     },
     {
-     "t": 122.11,
+     "t": 187.1,
      "block": "b0374",
      "line": 0
     },
     {
-     "t": 132.16,
+     "t": 199.46,
      "block": "b0374",
      "line": 1
     },
     {
-     "t": 141.28,
+     "t": 209.38,
      "block": "b0374",
      "line": 2
     },
     {
-     "t": 154.65,
+     "t": 215.24,
      "block": "b0374",
      "line": 3
     },
     {
-     "t": 164.24,
+     "t": 219.02,
      "block": "b0374",
      "line": 4
     },
     {
-     "t": 176.99,
+     "t": 226.6,
      "block": "b0374",
      "line": 5
     },
     {
-     "t": 188.85,
+     "t": 232.22,
      "block": "b0374",
      "line": 6
     },
     {
-     "t": 202.78,
+     "t": 238.0,
      "block": "b0374",
      "line": 7
     },
     {
-     "t": 216.75,
+     "t": 242.26,
      "block": "b0374",
      "line": 8
     },
     {
-     "t": 228.41,
+     "t": 247.42,
      "block": "b0374",
      "line": 9
     },
     {
-     "t": 238.92,
+     "t": 249.8,
      "block": "b0374",
      "line": 10
     },
     {
-     "t": 252.24,
+     "t": 256.34,
      "block": "b0374",
      "line": 11
     }
@@ -2100,19 +2706,37 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 5.77,
+     "t": 5.54,
      "block": "b0376",
      "line": 0
     },
     {
-     "t": 72.11,
+     "t": 23.04,
      "block": "b0376",
      "line": 1
     },
     {
-     "t": 133.79,
+     "t": 38.54,
      "block": "b0376",
      "line": 2
+    },
+    {
+     "t": 104.14,
+     "block": "b0376",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 133.8,
+     "block": "b0376",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 157.0,
+     "block": "b0376",
+     "line": 2,
+     "lang": "ar"
     }
    ]
   },
@@ -2127,19 +2751,31 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.26,
+     "t": 0.28,
      "block": "b0379",
      "line": 0
     },
     {
-     "t": 49.6,
+     "t": 20.64,
      "block": "b0379",
      "line": 1
     },
     {
-     "t": 87.64,
+     "t": 29.78,
      "block": "b0379",
      "line": 2
+    },
+    {
+     "t": 77.72,
+     "block": "b0379",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 101.64,
+     "block": "b0379",
+     "line": 1,
+     "lang": "ar"
     }
    ]
   },
@@ -2172,16 +2808,16 @@
    "src": "audio/st-basil/lords-prayer.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/47.Khen_Pikhrestos.mp3",
    "duration": 151.67,
-   "bytes": 2427132,
+   "bytes": 4854374,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 4.95,
+     "t": 4.86,
      "block": "b0001",
      "line": 0
     },
     {
-     "t": 13.51,
+     "t": 13.43,
      "block": "b0001",
      "line": 1
     },
@@ -2191,7 +2827,7 @@
      "line": 2
     },
     {
-     "t": 29.32,
+     "t": 29.24,
      "block": "b0001",
      "line": 3
     },
@@ -2206,12 +2842,12 @@
      "line": 5
     },
     {
-     "t": 56.98,
+     "t": 58.6,
      "block": "b0001",
      "line": 6
     },
     {
-     "t": 66.86,
+     "t": 66.8,
      "block": "b0001",
      "line": 7
     },
@@ -2221,12 +2857,12 @@
      "line": 8
     },
     {
-     "t": 88.11,
+     "t": 87.29,
      "block": "b0001",
      "line": 9
     },
     {
-     "t": 97.81,
+     "t": 97.77,
      "block": "b0001",
      "line": 10
     },
@@ -2241,17 +2877,17 @@
      "line": 12
     },
     {
-     "t": 124.32,
+     "t": 124.33,
      "block": "b0001",
      "line": 13
     },
     {
-     "t": 134.33,
+     "t": 134.32,
      "block": "b0001",
      "line": 14
     },
     {
-     "t": 136.67,
+     "t": 136.65,
      "block": "b0416",
      "line": 0
     },
@@ -2273,9 +2909,15 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.06,
+     "t": 0.1,
      "block": "b0433",
      "line": 0
+    },
+    {
+     "t": 22.14,
+     "block": "b0433",
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -2290,14 +2932,26 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.06,
+     "t": 0.12,
      "block": "b0437",
      "line": 0
     },
     {
-     "t": 60.97,
+     "t": 9.56,
      "block": "b0437",
      "line": 1
+    },
+    {
+     "t": 61.04,
+     "block": "b0437",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 71.84,
+     "block": "b0437",
+     "line": 1,
+     "lang": "ar"
     }
    ]
   },
@@ -2307,24 +2961,27 @@
    "cantor": "ayad",
    "src": "audio/st-basil/soma-agion.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/53.Confession-First_Amen.mp3",
-   "duration": 174.89,
-   "bytes": 2798698,
+   "duration": 174.86,
+   "bytes": 5596677,
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 0.13,
+     "t": 28.34,
      "block": "b0440",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 71.16,
+     "t": 134.68,
      "block": "b0443",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     },
     {
-     "t": 107.67,
+     "t": 137.16,
      "block": "b0448",
-     "line": 0
+     "line": 0,
+     "lang": "ar"
     }
    ]
   },
@@ -2339,39 +2996,87 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 6.21,
+     "t": 4.28,
      "block": "b0453",
      "line": 0
     },
     {
-     "t": 52.66,
+     "t": 43.76,
      "block": "b0453",
      "line": 1
     },
     {
-     "t": 89.65,
+     "t": 50.76,
      "block": "b0453",
      "line": 2
     },
     {
-     "t": 135.82,
+     "t": 70.56,
      "block": "b0453",
      "line": 3
     },
     {
-     "t": 183.96,
+     "t": 90.16,
      "block": "b0453",
      "line": 4
     },
     {
-     "t": 239.1,
+     "t": 110.22,
      "block": "b0453",
      "line": 5
     },
     {
-     "t": 297.11,
+     "t": 130.7,
      "block": "b0453",
      "line": 6
+    },
+    {
+     "t": 160.7,
+     "block": "b0453",
+     "line": 0,
+     "lang": "ar"
+    },
+    {
+     "t": 197.22,
+     "block": "b0453",
+     "line": 1,
+     "lang": "ar"
+    },
+    {
+     "t": 205.5,
+     "block": "b0453",
+     "line": 2,
+     "lang": "ar"
+    },
+    {
+     "t": 214.48,
+     "block": "b0453",
+     "line": 3,
+     "lang": "ar"
+    },
+    {
+     "t": 245.4,
+     "block": "b0453",
+     "line": 4,
+     "lang": "ar"
+    },
+    {
+     "t": 281.84,
+     "block": "b0453",
+     "line": 5,
+     "lang": "ar"
+    },
+    {
+     "t": 311.12,
+     "block": "b0453",
+     "line": 6,
+     "lang": "ar"
+    },
+    {
+     "t": 322.8,
+     "block": "b0453",
+     "line": 7,
+     "lang": "ar"
     }
    ]
   },
@@ -2386,192 +3091,192 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 3.79,
+     "t": 3.88,
      "block": "b0024",
      "line": 0
     },
     {
-     "t": 31.48,
+     "t": 144.22,
      "block": "b0024",
      "line": 1
     },
     {
-     "t": 54.56,
+     "t": 177.54,
      "block": "b0025",
      "line": 0
     },
     {
-     "t": 79.31,
+     "t": 198.72,
      "block": "b0025",
      "line": 1
     },
     {
-     "t": 98.31,
+     "t": 207.18,
      "block": "b0026",
      "line": 0
     },
     {
-     "t": 126.51,
+     "t": 225.42,
      "block": "b0026",
      "line": 1
     },
     {
-     "t": 147.74,
+     "t": 232.86,
      "block": "b0027",
      "line": 0
     },
     {
-     "t": 193.28,
+     "t": 257.1,
      "block": "b0028",
      "line": 0
     },
     {
-     "t": 221.56,
+     "t": 272.32,
      "block": "b0028",
      "line": 1
     },
     {
-     "t": 243.21,
+     "t": 280.68,
      "block": "b0029",
      "line": 0
     },
     {
-     "t": 272.2,
+     "t": 296.72,
      "block": "b0029",
      "line": 1
     },
     {
-     "t": 296.71,
+     "t": 305.18,
      "block": "b0030",
      "line": 0
     },
     {
-     "t": 321.09,
+     "t": 320.26,
      "block": "b0030",
      "line": 1
     },
     {
-     "t": 340.73,
+     "t": 328.14,
      "block": "b0031",
      "line": 0
     },
     {
-     "t": 354.32,
+     "t": 336.62,
      "block": "b0031",
      "line": 1
     },
     {
-     "t": 366.08,
+     "t": 343.54,
      "block": "b0031",
      "line": 2
     },
     {
-     "t": 391.03,
+     "t": 351.14,
      "block": "b0032",
      "line": 0
     },
     {
-     "t": 414.9,
+     "t": 366.12,
      "block": "b0032",
      "line": 1
     },
     {
-     "t": 436.94,
+     "t": 374.7,
      "block": "b0033",
      "line": 0
     },
     {
-     "t": 464.78,
+     "t": 390.18,
      "block": "b0033",
      "line": 1
     },
     {
-     "t": 495.11,
+     "t": 398.7,
      "block": "b0034",
      "line": 0
     },
     {
-     "t": 507.36,
+     "t": 404.4,
      "block": "b0034",
      "line": 1
     },
     {
-     "t": 522.46,
+     "t": 408.66,
      "block": "b0034",
      "line": 2
     },
     {
-     "t": 556.39,
+     "t": 439.76,
      "block": "b0035",
      "line": 0
     },
     {
-     "t": 569.98,
+     "t": 453.86,
      "block": "b0035",
      "line": 1
     },
     {
-     "t": 581.88,
+     "t": 458.28,
      "block": "b0035",
      "line": 2
     },
     {
-     "t": 609.98,
+     "t": 485.04,
      "block": "b0036",
      "line": 0
     },
     {
-     "t": 626.72,
+     "t": 492.94,
      "block": "b0036",
      "line": 1
     },
     {
-     "t": 637.99,
+     "t": 499.54,
      "block": "b0036",
      "line": 2
     },
     {
-     "t": 654.27,
+     "t": 515.52,
      "block": "b0036",
      "line": 3
     },
     {
-     "t": 682.11,
+     "t": 531.16,
      "block": "b0037",
      "line": 0
     },
     {
-     "t": 731.69,
+     "t": 579.94,
      "block": "b0038",
      "line": 0
     },
     {
-     "t": 776.25,
+     "t": 621.9,
      "block": "b0040",
      "line": 0
     },
     {
-     "t": 809.15,
+     "t": 647.02,
      "block": "b0040",
      "line": 1
     },
     {
-     "t": 842.26,
+     "t": 690.7,
      "block": "b0040",
      "line": 2
     },
     {
-     "t": 880.28,
+     "t": 871.2,
      "block": "b0042",
      "line": 0
     },
     {
-     "t": 909.47,
+     "t": 883.88,
      "block": "b0042",
      "line": 1
     },
     {
-     "t": 938.78,
+     "t": 940.7,
      "block": "b0042",
      "line": 2
     }
@@ -2588,202 +3293,202 @@
    "cuesSource": "auto",
    "cues": [
     {
-     "t": 1.25,
+     "t": 1.18,
      "block": "b0465",
      "line": 0
     },
     {
-     "t": 20.49,
+     "t": 110.72,
      "block": "b0465",
      "line": 1
     },
     {
-     "t": 36.76,
+     "t": 166.3,
      "block": "b0465",
      "line": 2
     },
     {
-     "t": 54.22,
+     "t": 181.38,
      "block": "b0465",
      "line": 3
     },
     {
-     "t": 73.03,
+     "t": 200.6,
      "block": "b0466",
      "line": 0
     },
     {
-     "t": 93.81,
+     "t": 214.52,
      "block": "b0466",
      "line": 1
     },
     {
-     "t": 110.65,
+     "t": 232.6,
      "block": "b0466",
      "line": 2
     },
     {
-     "t": 131.83,
+     "t": 248.44,
      "block": "b0466",
      "line": 3
     },
     {
-     "t": 158.56,
+     "t": 267.36,
      "block": "b0467",
      "line": 0
     },
     {
-     "t": 175.58,
+     "t": 281.1,
      "block": "b0467",
      "line": 1
     },
     {
-     "t": 193.28,
+     "t": 298.56,
      "block": "b0467",
      "line": 2
     },
     {
-     "t": 211.47,
+     "t": 317.4,
      "block": "b0467",
      "line": 3
     },
     {
-     "t": 226.54,
+     "t": 332.92,
      "block": "b0468",
      "line": 0
     },
     {
-     "t": 245.58,
+     "t": 345.94,
      "block": "b0468",
      "line": 1
     },
     {
-     "t": 262.38,
+     "t": 364.36,
      "block": "b0468",
      "line": 2
     },
     {
-     "t": 275.05,
+     "t": 381.78,
      "block": "b0468",
      "line": 3
     },
     {
-     "t": 292.69,
+     "t": 397.02,
      "block": "b0469",
      "line": 0
     },
     {
-     "t": 308.85,
+     "t": 410.48,
      "block": "b0469",
      "line": 1
     },
     {
-     "t": 334.58,
+     "t": 427.28,
      "block": "b0469",
      "line": 2
     },
     {
-     "t": 354.46,
+     "t": 444.14,
      "block": "b0469",
      "line": 3
     },
     {
-     "t": 376.04,
+     "t": 462.1,
      "block": "b0470",
      "line": 0
     },
     {
-     "t": 392.83,
+     "t": 479.24,
      "block": "b0470",
      "line": 1
     },
     {
-     "t": 404.67,
+     "t": 493.18,
      "block": "b0470",
      "line": 2
     },
     {
-     "t": 421.71,
+     "t": 508.62,
      "block": "b0470",
      "line": 3
     },
     {
-     "t": 434.44,
+     "t": 525.46,
      "block": "b0471",
      "line": 0
     },
     {
-     "t": 453.12,
+     "t": 539.04,
      "block": "b0471",
      "line": 1
     },
     {
-     "t": 479.16,
+     "t": 555.82,
      "block": "b0471",
      "line": 2
     },
     {
-     "t": 496.0,
+     "t": 569.34,
      "block": "b0471",
      "line": 3
     },
     {
-     "t": 517.31,
+     "t": 587.36,
      "block": "b0472",
      "line": 0
     },
     {
-     "t": 531.06,
+     "t": 599.82,
      "block": "b0472",
      "line": 1
     },
     {
-     "t": 548.76,
+     "t": 617.52,
      "block": "b0472",
      "line": 2
     },
     {
-     "t": 564.09,
+     "t": 633.24,
      "block": "b0472",
      "line": 3
     },
     {
-     "t": 581.6,
+     "t": 649.24,
      "block": "b0473",
      "line": 0
     },
     {
-     "t": 597.03,
+     "t": 662.06,
      "block": "b0473",
      "line": 1
     },
     {
-     "t": 627.69,
+     "t": 678.48,
      "block": "b0473",
      "line": 2
     },
     {
-     "t": 646.9,
+     "t": 691.92,
      "block": "b0473",
      "line": 3
     },
     {
-     "t": 670.45,
+     "t": 711.28,
      "block": "b0474",
      "line": 0
     },
     {
-     "t": 683.77,
+     "t": 723.68,
      "block": "b0474",
      "line": 1
     },
     {
-     "t": 726.96,
+     "t": 739.76,
      "block": "b0474",
      "line": 2
     },
     {
-     "t": 745.18,
+     "t": 753.3,
      "block": "b0474",
      "line": 3
     }

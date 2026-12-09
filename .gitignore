@@ -5,3 +5,4 @@ ios/
 android/
 *.tsbuildinfo
 .DS_Store
+__pycache__/

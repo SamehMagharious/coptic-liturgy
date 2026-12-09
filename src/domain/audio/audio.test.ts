@@ -9,7 +9,9 @@ import {
   evenCues,
   formatTime,
   itemLines,
+  lineKey,
   markNext,
+  sameLine,
   mergeDraft,
   nextToMark,
   timeOfLine,
@@ -28,8 +30,10 @@ describe("manifest", () => {
       const item = items.get(r.item);
       expect(item, r.id).toBeDefined();
       expect(manifest.cantors[r.cantor], r.id).toBeDefined();
-      const lines = new Set(itemLines(item!).map((l) => `${l.block}#${l.line}`));
-      for (const c of r.cues) expect(lines.has(`${c.block}#${c.line}`), `${r.id} ${c.block}#${c.line}`).toBe(true);
+      const lines = new Set(itemLines(item!).map((l) => lineKey(l)));
+      for (const b of item!.blocks)
+        if (b.type === "text") splitLines(b.ar).forEach((_, i) => lines.add(lineKey({ block: b.id, line: i, lang: "ar" })));
+      for (const c of r.cues) expect(lines.has(lineKey(c)), `${r.id} ${lineKey(c)}`).toBe(true);
       for (let i = 1; i < r.cues.length; i++) expect(r.cues[i]!.t).toBeGreaterThanOrEqual(r.cues[i - 1]!.t);
       for (const c of r.cues) expect(c.t).toBeLessThanOrEqual(r.duration + 0.5);
     }
@@ -108,5 +112,31 @@ describe("cues", () => {
     expect(formatTime(0)).toBe("0:00");
     expect(formatTime(65.4)).toBe("1:05");
     expect(formatTime(NaN)).toBe("0:00");
+  });
+});
+
+describe("Arabic passes and repeats", () => {
+  const cues = [
+    { t: 0, block: "b1", line: 0 },
+    { t: 10, block: "b1", line: 1 },
+    { t: 20, block: "b1", line: 0, lang: "ar" as const },
+    { t: 30, block: "b1", line: 1, lang: "ar" as const },
+    { t: 40, block: "b1", line: 0 },
+  ];
+  it("tells Coptic and Arabic lines apart", () => {
+    expect(sameLine({ block: "b1", line: 0 }, { block: "b1", line: 0, lang: "cop" })).toBe(true);
+    expect(sameLine({ block: "b1", line: 0 }, { block: "b1", line: 0, lang: "ar" })).toBe(false);
+    expect(lineKey({ block: "b1", line: 2, lang: "ar" })).toBe("b1#ar#2");
+    expect(lineKey({ block: "b1", line: 2 })).toBe("b1#2");
+  });
+  it("follows the text back to the start on a repeat", () => {
+    expect(cueAt(cues, 25)).toMatchObject({ line: 0, lang: "ar" });
+    expect(cueAt(cues, 45)).toMatchObject({ line: 0 });
+    expect(timeOfLine(cues, { block: "b1", line: 1, lang: "ar" })).toBe(30);
+  });
+  it("keeps automatic Arabic cues after a tap-along draft", () => {
+    const lines = [{ block: "b1", line: 0 }, { block: "b1", line: 1 }];
+    const merged = mergeDraft(lines, [{ t: 1, block: "b1", line: 0 }, { t: 11, block: "b1", line: 1 }], cues);
+    expect(merged.map((c) => c.t)).toEqual([1, 11, 20, 30]);
   });
 });

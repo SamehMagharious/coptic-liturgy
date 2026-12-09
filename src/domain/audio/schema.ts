@@ -7,7 +7,8 @@ import { z } from "zod";
 export const Cue = z.object({
   t: z.number().nonnegative(), // seconds from the start of the recording
   block: z.string(), // TextBlock id within the item
-  line: z.number().int().nonnegative(), // index into splitLines(block.copAr)
+  line: z.number().int().nonnegative(), // index into splitLines(block.copAr), or splitLines(block.ar) for lang "ar"
+  lang: z.enum(["cop", "ar"]).optional(), // which text is being sung (default "cop"); cantors often repeat a hymn in Arabic
 });
 
 export const Recording = z.object({

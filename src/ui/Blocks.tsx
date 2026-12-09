@@ -5,6 +5,7 @@ import { useApp } from "./AppContext";
 import { ConditionBadge } from "./ConditionBadge";
 import { splitLines } from "../domain/audio/lines";
 import { useNow } from "./playback";
+import { lineKey, type CueLang } from "../domain/audio/cues";
 
 const LONG = 140; // characters before a priest/deacon prayer is folded in focus mode
 
@@ -14,6 +15,7 @@ export function TextBlockView({ block }: { block: TextBlock }) {
   const [open, setOpen] = useState(false);
   const inPlayback = !!now.session && now.session.item.blocks.some((b) => b.id === block.id);
   const singing = inPlayback && now.cue?.block === block.id;
+  const hasArabicCues = inPlayback && !!now.session?.cues.some((c) => c.block === block.id && c.lang === "ar");
   const active = evaluate(block.when, day.tags);
   const revealed = reveal?.blockId === block.id;
   if (!active && s.conditionalMode === "today" && !revealed) return null;
@@ -47,8 +49,15 @@ export function TextBlockView({ block }: { block: TextBlock }) {
       </div>
       <div className={`cols ${layout}`} dir="rtl">
         {cols.map((c) =>
-          c.key === "cop" && inPlayback ? (
-            <CopticLines key={c.key} block={block} label={c.label} current={singing ? now.cue!.line : -1} onLine={(line) => now.seekLine({ block: block.id, line })} />
+          (c.key === "cop" || (c.key === "ar" && hasArabicCues)) && inPlayback ? (
+            <Lines
+              key={c.key}
+              block={block}
+              lang={c.key as CueLang}
+              label={c.label}
+              current={singing && (now.cue!.lang ?? "cop") === c.key ? now.cue!.line : -1}
+              onLine={(line) => now.seekLine({ block: block.id, line, lang: c.key as CueLang })}
+            />
           ) : (
             <p key={c.key} className={c.cls} dir={c.dir} lang={c.key === "en" ? "en" : "ar"} aria-label={c.label}>
               {c.text}
@@ -65,15 +74,16 @@ export function TextBlockView({ block }: { block: TextBlock }) {
   );
 }
 
-/** The Coptic column during playback: one tappable span per line, the current one lit. */
-function CopticLines({ block, label, current, onLine }: { block: TextBlock; label: string; current: number; onLine: (line: number) => void }) {
-  const lines = useMemo(() => splitLines(block.copAr), [block.copAr]);
+/** A column during playback: one tappable span per line, the current one lit. */
+function Lines({ block, lang, label, current, onLine }: { block: TextBlock; lang: CueLang; label: string; current: number; onLine: (line: number) => void }) {
+  const text = lang === "ar" ? block.ar : block.copAr;
+  const lines = useMemo(() => splitLines(text), [text]);
   return (
-    <p className="col cop lines" dir="rtl" lang="ar" aria-label={label}>
+    <p className={`col ${lang} lines`} dir="rtl" lang="ar" aria-label={label}>
       {lines.map((text, i) => (
         <span
           key={i}
-          data-line={`${block.id}#${i}`}
+          data-line={lineKey({ block: block.id, line: i, lang })}
           className={`ln${i === current ? " on" : ""}${current >= 0 && i < current ? " sung" : ""}`}
           aria-current={i === current ? "true" : undefined}
           onClick={() => onLine(i)}

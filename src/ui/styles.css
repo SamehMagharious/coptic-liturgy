@@ -316,9 +316,9 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 
 .reader.with-player { padding-bottom: calc(var(--fb) + 230px); }
 
-.col.cop.lines .ln { display: block; border-radius: 8px; padding: 2px 6px; margin: 1px -6px; cursor: pointer; transition: background-color 0.25s, color 0.25s, opacity 0.25s; }
-.col.cop.lines .ln.sung { opacity: 0.7; }
-.col.cop.lines .ln.on { background: color-mix(in srgb, var(--gold) 26%, transparent); color: var(--ink); opacity: 1; }
+.col.lines .ln { display: block; border-radius: 8px; padding: 2px 6px; margin: 1px -6px; cursor: pointer; transition: background-color 0.25s, color 0.25s, opacity 0.25s; }
+.col.lines .ln.sung { opacity: 0.7; }
+.col.lines .ln.on { background: color-mix(in srgb, var(--gold) 26%, transparent); color: var(--ink); opacity: 1; }
 .blk.singing { box-shadow: inset 3px 0 0 var(--gold); }
 :root[dir="rtl"] .blk.singing { box-shadow: inset -3px 0 0 var(--gold); }
 .blk.singing .col.ar { color: var(--ink); }
@@ -380,4 +380,4 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 .player.tapping { box-shadow: 0 -6px 24px color-mix(in srgb, var(--gold) 25%, transparent); border-color: var(--gold-line); }
 .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .col.cop.lines .ln { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .col.lines .ln { transition: none; } }
