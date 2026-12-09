@@ -15,6 +15,8 @@ import { DaySheet, copticDateLabel } from "./DaySheet";
 import { SearchSheet } from "./SearchSheet";
 import { ListenSheet } from "./ListenSheet";
 import { useListen } from "./useListen";
+import { LibraryContext, NowContext, useAutoScroll, usePlayback } from "./playback";
+import { PlayerBar } from "./PlayerBar";
 
 const position = persisted<string | null>("current-item", null);
 
@@ -113,6 +115,16 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const playback = usePlayback({
+    liturgyTitle: ctx.L(liturgy?.title ?? { ar: "", en: "" }),
+    L: ctx.L,
+    cantorName: (k) => {
+      const c = playback.library.manifest?.cantors[k];
+      return c ? ctx.L(c) : k;
+    },
+  });
+  useAutoScroll(playback.now.cue, !!playback.session && playback.session.timing === "off");
+
   const t = ctx.t;
   const current = placed.find((p) => p.item.id === currentId);
   const dayChip = day.labels[0] ? ctx.L(day.labels[0]) : t.weekdays[day.weekday];
@@ -120,6 +132,8 @@ export function App() {
 
   return (
     <AppContext.Provider value={ctx}>
+      <LibraryContext.Provider value={playback.library}>
+      <NowContext.Provider value={playback.now}>
       <header className="appbar">
         <button className="icon-btn" onClick={() => setSheet("toc")} aria-label={t.contents}>
           <svg viewBox="0 0 24 24" aria-hidden>
@@ -156,7 +170,7 @@ export function App() {
         </button>
       </header>
 
-      <main className="reader">
+      <main className={`reader${playback.session ? " with-player" : ""}`}>
         {error && <p className="error">{error}</p>}
         {!liturgy && !error && <p className="loading">…</p>}
         {liturgy &&
@@ -184,6 +198,10 @@ export function App() {
           </footer>
         )}
       </main>
+
+      {playback.session && playback.library.manifest && (
+        <PlayerBar session={playback.session} actions={playback.actions} manifest={playback.library.manifest} />
+      )}
 
       <nav className="followbar" aria-label="Follow">
         <button className="fb-btn" onClick={() => go(-1)} aria-label={t.prev}>
@@ -238,6 +256,8 @@ export function App() {
         }}
       />
       <SearchSheet open={sheet === "search"} onClose={() => setSheet(null)} liturgy={liturgy} onOpenResult={openResult} />
+      </NowContext.Provider>
+      </LibraryContext.Provider>
     </AppContext.Provider>
   );
 }

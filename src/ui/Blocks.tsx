@@ -1,19 +1,24 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { RubricBlock, TextBlock } from "../domain/content/schema";
 import { evaluate } from "../domain/conditions";
 import { useApp } from "./AppContext";
 import { ConditionBadge } from "./ConditionBadge";
+import { splitLines } from "../domain/audio/lines";
+import { useNow } from "./playback";
 
 const LONG = 140; // characters before a priest/deacon prayer is folded in focus mode
 
 export function TextBlockView({ block }: { block: TextBlock }) {
   const { settings: s, t, day, reveal } = useApp();
+  const now = useNow();
   const [open, setOpen] = useState(false);
+  const inPlayback = !!now.session && now.session.item.blocks.some((b) => b.id === block.id);
+  const singing = inPlayback && now.cue?.block === block.id;
   const active = evaluate(block.when, day.tags);
   const revealed = reveal?.blockId === block.id;
   if (!active && s.conditionalMode === "today" && !revealed) return null;
 
-  const foldable = s.focusPeople && block.role !== "people" && block.ar.length > LONG;
+  const foldable = !inPlayback && s.focusPeople && block.role !== "people" && block.ar.length > LONG;
   const folded = foldable && !open && !revealed;
 
   const cols: { key: string; text: string; cls: string; dir: "rtl" | "ltr"; label: string }[] = [];
@@ -34,18 +39,22 @@ export function TextBlockView({ block }: { block: TextBlock }) {
   return (
     <div
       id={`blk-${block.id}`}
-      className={`blk role-${block.role}${active ? "" : " inactive"}${folded ? " folded" : ""}${revealed ? " flash" : ""}`}
+      className={`blk role-${block.role}${active ? "" : " inactive"}${folded ? " folded" : ""}${revealed ? " flash" : ""}${singing ? " singing" : ""}`}
     >
       <div className="blk-head">
         <span className="role">{t[block.role]}</span>
         {block.when && <ConditionBadge cond={block.when} active={active} />}
       </div>
       <div className={`cols ${layout}`} dir="rtl">
-        {cols.map((c) => (
-          <p key={c.key} className={c.cls} dir={c.dir} lang={c.key === "en" ? "en" : "ar"} aria-label={c.label}>
-            {c.text}
-          </p>
-        ))}
+        {cols.map((c) =>
+          c.key === "cop" && inPlayback ? (
+            <CopticLines key={c.key} block={block} label={c.label} current={singing ? now.cue!.line : -1} onLine={(line) => now.seekLine({ block: block.id, line })} />
+          ) : (
+            <p key={c.key} className={c.cls} dir={c.dir} lang={c.key === "en" ? "en" : "ar"} aria-label={c.label}>
+              {c.text}
+            </p>
+          ),
+        )}
       </div>
       {foldable && (
         <button className="link fold" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -53,6 +62,26 @@ export function TextBlockView({ block }: { block: TextBlock }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** The Coptic column during playback: one tappable span per line, the current one lit. */
+function CopticLines({ block, label, current, onLine }: { block: TextBlock; label: string; current: number; onLine: (line: number) => void }) {
+  const lines = useMemo(() => splitLines(block.copAr), [block.copAr]);
+  return (
+    <p className="col cop lines" dir="rtl" lang="ar" aria-label={label}>
+      {lines.map((text, i) => (
+        <span
+          key={i}
+          data-line={`${block.id}#${i}`}
+          className={`ln${i === current ? " on" : ""}${current >= 0 && i < current ? " sung" : ""}`}
+          aria-current={i === current ? "true" : undefined}
+          onClick={() => onLine(i)}
+        >
+          {text}
+        </span>
+      ))}
+    </p>
   );
 }
 

@@ -3,6 +3,8 @@ import type { PlacedItem } from "../domain/navigation";
 import { useApp } from "./AppContext";
 import { ConditionBadge } from "./ConditionBadge";
 import { RubricView, TextBlockView } from "./Blocks";
+import { useLibrary, usePlayerState } from "./playback";
+import { player } from "../platform/audio";
 
 interface Props {
   placed: PlacedItem;
@@ -15,8 +17,10 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
   const { settings: s, t, L, reveal } = useApp();
   const [peek, setPeek] = useState(false);
   const revealed = reveal?.itemId === item.id;
-  const hiddenToday = !active && s.conditionalMode === "today" && !peek && !revealed;
   const sub = s.uiLang === "en" ? item.title.ar : item.title.en;
+  const lib = useLibrary();
+  const playingHere = lib.playingItemId === item.id;
+  const hiddenToday = !active && s.conditionalMode === "today" && !peek && !revealed && !playingHere;
 
   return (
     <article
@@ -32,7 +36,8 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
         <div className="badges">
           {item.when && <ConditionBadge cond={item.when} active={active} />}
           {item.optional && <span className="badge opt">{t.optional}</span>}
-          {!active && s.conditionalMode === "today" && !revealed && (
+          {lib.has(item.id) && <PlayButton itemOpen={lib.playingItemId === item.id} onOpen={() => lib.open(item)} />}
+          {!active && s.conditionalMode === "today" && !revealed && !playingHere && (
             <button className="link" onClick={() => setPeek(!peek)} aria-expanded={peek}>
               {peek ? t.hide : t.showAnyway}
             </button>
@@ -55,6 +60,32 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
         </>
       )}
     </article>
+  );
+}
+
+function PlayButton({ itemOpen, onOpen }: { itemOpen: boolean; onOpen: () => void }) {
+  const { t } = useApp();
+  return itemOpen ? <OpenPlayButton /> : (
+    <button className="play-chip" onClick={onOpen} aria-label={t.play}>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <path d="M8 5.5v13l11-6.5z" />
+      </svg>
+      {t.play}
+    </button>
+  );
+}
+
+/** Only the open item's button follows the player state (so other cards don't re-render). */
+function OpenPlayButton() {
+  const { t } = useApp();
+  const st = usePlayerState();
+  return (
+    <button className="play-chip on" onClick={() => player.toggle()} aria-label={st.playing ? t.pause : t.play}>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <path d={st.playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5.5v13l11-6.5z"} />
+      </svg>
+      {st.playing ? t.playing : t.play}
+    </button>
   );
 }
 

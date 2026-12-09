@@ -25,6 +25,15 @@
 
 `domain/search.ts` indexes titles and every text block. Matching runs at three strengths, ranked in this order: **phrase** (light Arabic normalisation: hamza/alef forms, tashkeel, ى/ي, ة/ه), **words** (all query words at word starts, any order, allowing attached و ف ب ل ك), and **skeleton** (consonants only, spaces removed, look-alike letters folded: ق/ف, ط/ت, ص/ث/س, ذ/ظ/ز …) for the inconsistent Coptic-Arabic spellings. Every normalised string keeps a map back to the original, so highlights are exact. The index is built in memory per liturgy (~500 blocks, well under a millisecond per query); if content grows to thousands of blocks, move indexing to a Web Worker behind the same interface.
 
+## Audio playback (line-by-line highlight)
+
+- **Data**: `content/audio/<liturgy>.json` (schema `domain/audio/schema.ts`) lists recordings per item: `src` (file under `public/audio/`, served from the app's own origin), cantor, duration and **cues** `{ t, block, line }`. `line` indexes `splitLines(block.copAr)` (`domain/audio/lines.ts`, import-free so tools run it with plain `node`), so tools and app always agree on line numbers. The manifest is lazy-loaded (own chunk).
+- **Domain** (`domain/audio/cues.ts`): `cueAt` (binary search), `itemLines`, tap-along (`markNext`, `mergeDraft`: a partial tap-along keeps the automatic cues after the last tap), `effectiveCues` (user timings override the manifest's).
+- **Player** (`platform/audio.ts`): one shared `HTMLAudioElement`; time published per animation frame while playing, Media Session for lock-screen/headset controls. `play()` is called inside the tap (iOS gesture rule). Native apps can swap in a Capacitor audio plugin behind `AudioPlayer`.
+- **UI**: `ui/playback.tsx` owns the session; the current line is read with a selector returning the cue *index*, so React re-renders only on line changes (the time per frame is only used by `PlayerBar`). During playback the Coptic column renders one tappable line per cue (tap → seek); auto-scroll keeps the line above the player and pauses 4 s after the user scrolls.
+- **User timings** (`state/timings.ts`): tap-along results stored per recording on the device; "Share timings" exports `{ recording, cuesSource: "manual", cues }` to paste into `content/audio`.
+- **Offline** (`public/sw.js`, registered by `platform/offline.ts` in production web builds only): audio is cache-first; the first play streams while the whole file is cached in the background; cached plays answer `Range` requests with 206 slices (required by iOS Safari). Navigations are network-first with an offline fallback; other files stale-while-revalidate. Bump `audio-v1` / `shell-v1` to invalidate. Service workers don't run in Capacitor's WebView, so native builds get the files from the app bundle (or a download step) instead.
+
 ## Layers
 
 ```
@@ -39,10 +48,14 @@ src/
     content/repository.ts       lazy loading of liturgies
     navigation.ts               ordering + "next item said today"
     search.ts                   index + 3-strength matching (phrase → words → consonant skeleton)
+    audio/                      recordings manifest, line splitter, cue logic
   platform/                     ← the only code that touches device APIs
     storage.ts                  KeyValueStore (web: localStorage; native: Preferences)
     wakeLock.ts                 keep the screen on
+    audio.ts                    AudioPlayer over HTMLAudioElement + Media Session
+    offline.ts                  service worker registration, "saved offline" checks
   state/settings.ts             persisted settings store
+  state/timings.ts              the user's tap-along line timings
   i18n/strings.ts               UI strings (English / Arabic)
   ui/                           React components and CSS
 ```
