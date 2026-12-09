@@ -3,7 +3,7 @@
  * been played (public/sw.js). This module registers it and answers "is this recording
  * saved on the device?". Native apps (Capacitor) will bundle/download files instead.
  */
-export const AUDIO_CACHE = "audio-v1"; // keep in sync with public/sw.js
+export const AUDIO_CACHE = "audio-v2"; // keep in sync with public/sw.js
 
 export function registerServiceWorker(): void {
   if (!import.meta.env.PROD || import.meta.env.MODE === "single") return;

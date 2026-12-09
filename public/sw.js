@@ -6,7 +6,7 @@
  * - page navigations: network-first, cached copy when offline.
  * - other same-origin files (hashed JS/CSS, fonts): stale-while-revalidate.
  */
-const AUDIO = "audio-v1"; // keep in sync with src/platform/offline.ts
+const AUDIO = "audio-v2"; // keep in sync with src/platform/offline.ts
 const SHELL = "shell-v1";
 
 self.addEventListener("install", () => self.skipWaiting());
