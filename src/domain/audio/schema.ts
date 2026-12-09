@@ -11,10 +11,14 @@ export const Cue = z.object({
   lang: z.enum(["cop", "ar"]).optional(), // which text is being sung (default "cop"); cantors often repeat a hymn in Arabic
 });
 
+/** The melody ("tune") a hymn is chanted in; depends on the day (see calendar/tone.ts). */
+export const Tone = z.enum(["annual", "joyful", "kiahk", "lenten", "palm", "sorrowful"]);
+
 export const Recording = z.object({
   id: z.string(), // "<item>.<cantor>"
   item: z.string(), // Item id
   cantor: z.string(), // key into cantors
+  tone: Tone.default("annual"), // which tune this recording is in
   src: z.string(), // path relative to the app root, e.g. "audio/st-basil/tai-shori.ayad.mp3"
   origin: z.string().url().optional(), // where the original came from
   duration: z.number().positive(), // seconds
@@ -30,6 +34,7 @@ export const AudioManifest = z.object({
   recordings: z.array(Recording),
 });
 
+export type Tone = z.infer<typeof Tone>;
 export type Cue = z.infer<typeof Cue>;
 export type Recording = z.infer<typeof Recording>;
 export type AudioManifest = z.infer<typeof AudioManifest>;
