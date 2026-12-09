@@ -4,6 +4,14 @@
   "ayad": {
    "en": "Cantor Ibrahim Ayad",
    "ar": "المعلم إبراهيم عياد"
+  },
+  "gad": {
+   "en": "Cantor Gad Lewis",
+   "ar": "المعلم جاد لويس"
+  },
+  "hics": {
+   "en": "Higher Institute of Coptic Studies",
+   "ar": "معهد الدراسات القبطية"
   }
  },
  "credit": {
@@ -129,6 +137,39 @@
     },
     {
      "t": 60.96,
+     "block": "b0052",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "alleluia-je-efmevi.ayad.lenten",
+   "item": "alleluia-je-efmevi",
+   "cantor": "ayad",
+   "tone": "lenten",
+   "src": "audio/st-basil/alleluia-je-efmevi.ayad.lenten.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Fasts/Great_Lent/Ibrahim_Ayad/Great_Lent_-_Sat_and_Sun_Liturgy/01.alleluia_je_efmevi.64.mp3",
+   "duration": 83.98,
+   "bytes": 1008982,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 0.88,
+     "block": "b0052",
+     "line": 0
+    },
+    {
+     "t": 15.02,
+     "block": "b0052",
+     "line": 1
+    },
+    {
+     "t": 31.42,
+     "block": "b0052",
+     "line": 2
+    },
+    {
+     "t": 45.16,
      "block": "b0052",
      "line": 3
     }
@@ -440,6 +481,44 @@
    ]
   },
   {
+   "id": "ni-saviv.hics.joyful",
+   "item": "ni-saviv",
+   "cantor": "hics",
+   "tone": "joyful",
+   "src": "audio/st-basil/ni-saviv.hics.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Major_Feasts_of_the_Lord/Nativity/Higher_Institute_of_Coptic_Studies/08.Nisavev.892.mp3",
+   "duration": 344.58,
+   "bytes": 2757832,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 0.8,
+     "block": "b0096",
+     "line": 0
+    },
+    {
+     "t": 95.5,
+     "block": "b0096",
+     "line": 1
+    },
+    {
+     "t": 140.56,
+     "block": "b0096",
+     "line": 2
+    },
+    {
+     "t": 278.4,
+     "block": "b0096",
+     "line": 3
+    },
+    {
+     "t": 287.5,
+     "block": "b0096",
+     "line": 4
+    }
+   ]
+  },
+  {
    "id": "tai-shori.ayad",
    "item": "tai-shori",
    "cantor": "ayad",
@@ -472,6 +551,72 @@
    ]
   },
   {
+   "id": "tai-shori.hics.joyful",
+   "item": "tai-shori",
+   "cantor": "hics",
+   "tone": "joyful",
+   "src": "audio/st-basil/tai-shori.hics.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Major_Feasts_of_the_Lord/Nativity/Higher_Institute_of_Coptic_Studies/09.Tai_Shori.1468.mp3",
+   "duration": 141.06,
+   "bytes": 1129673,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 7.0,
+     "block": "b0103",
+     "line": 0
+    },
+    {
+     "t": 20.5,
+     "block": "b0103",
+     "line": 1
+    },
+    {
+     "t": 45.22,
+     "block": "b0103",
+     "line": 2
+    },
+    {
+     "t": 103.28,
+     "block": "b0103",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "tai-shori.ayad.sorrowful",
+   "item": "tai-shori",
+   "cantor": "ayad",
+   "tone": "sorrowful",
+   "src": "audio/st-basil/tai-shori.ayad.sorrowful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Holy_Week/Ibrahim_Ayad/Holy_Week_-_2000s_Recording/39.Fri.6th_Tai-shori.mp3",
+   "duration": 700.27,
+   "bytes": 11205384,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 0.84,
+     "block": "b0103",
+     "line": 0
+    },
+    {
+     "t": 518.9,
+     "block": "b0103",
+     "line": 1
+    },
+    {
+     "t": 552.56,
+     "block": "b0103",
+     "line": 2
+    },
+    {
+     "t": 629.12,
+     "block": "b0103",
+     "line": 3
+    }
+   ]
+  },
+  {
    "id": "ti-shori.ayad",
    "item": "ti-shori",
    "cantor": "ayad",
@@ -493,6 +638,34 @@
     },
     {
      "t": 62.48,
+     "block": "b0104",
+     "line": 2
+    }
+   ]
+  },
+  {
+   "id": "ti-shori.ayad.sorrowful",
+   "item": "ti-shori",
+   "cantor": "ayad",
+   "tone": "sorrowful",
+   "src": "audio/st-basil/ti-shori.ayad.sorrowful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Holy_Week/Ibrahim_Ayad/Holy_Week_-_2000s_Recording/46.Fri.9th_Tee-shori.mp3",
+   "duration": 268.05,
+   "bytes": 4289831,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 5.62,
+     "block": "b0104",
+     "line": 0
+    },
+    {
+     "t": 189.7,
+     "block": "b0104",
+     "line": 1
+    },
+    {
+     "t": 218.82,
      "block": "b0104",
      "line": 2
     }
@@ -681,6 +854,359 @@
    ]
   },
   {
+   "id": "hitenies.gad.joyful",
+   "item": "hitenies",
+   "cantor": "gad",
+   "tone": "joyful",
+   "src": "audio/st-basil/hitenies.gad.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Gad_Lewis/12_Hetinis_-_Festive.mp3",
+   "duration": 754.55,
+   "bytes": 12073921,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 11.2,
+     "block": "b0003",
+     "line": 0
+    },
+    {
+     "t": 35.18,
+     "block": "b0003",
+     "line": 1
+    },
+    {
+     "t": 63.88,
+     "block": "b0003",
+     "line": 2
+    },
+    {
+     "t": 70.68,
+     "block": "b0005",
+     "line": 0
+    },
+    {
+     "t": 101.7,
+     "block": "b0005",
+     "line": 1
+    },
+    {
+     "t": 131.18,
+     "block": "b0005",
+     "line": 2
+    },
+    {
+     "t": 176.78,
+     "block": "b0007",
+     "line": 0
+    },
+    {
+     "t": 193.76,
+     "block": "b0007",
+     "line": 1
+    },
+    {
+     "t": 203.78,
+     "block": "b0007",
+     "line": 2
+    },
+    {
+     "t": 212.7,
+     "block": "b0009",
+     "line": 0
+    },
+    {
+     "t": 221.24,
+     "block": "b0009",
+     "line": 1
+    },
+    {
+     "t": 243.0,
+     "block": "b0009",
+     "line": 2
+    },
+    {
+     "t": 249.3,
+     "block": "b0011",
+     "line": 0
+    },
+    {
+     "t": 257.7,
+     "block": "b0011",
+     "line": 1
+    },
+    {
+     "t": 278.76,
+     "block": "b0011",
+     "line": 2
+    },
+    {
+     "t": 284.92,
+     "block": "b0013",
+     "line": 0
+    },
+    {
+     "t": 295.22,
+     "block": "b0013",
+     "line": 1
+    },
+    {
+     "t": 313.72,
+     "block": "b0013",
+     "line": 2
+    },
+    {
+     "t": 319.9,
+     "block": "b0015",
+     "line": 0
+    },
+    {
+     "t": 332.96,
+     "block": "b0015",
+     "line": 1
+    },
+    {
+     "t": 346.9,
+     "block": "b0015",
+     "line": 2
+    },
+    {
+     "t": 354.36,
+     "block": "b0017",
+     "line": 0
+    },
+    {
+     "t": 361.36,
+     "block": "b0017",
+     "line": 1
+    },
+    {
+     "t": 365.66,
+     "block": "b0017",
+     "line": 2
+    },
+    {
+     "t": 369.56,
+     "block": "b0017",
+     "line": 3
+    },
+    {
+     "t": 374.06,
+     "block": "b0019",
+     "line": 0
+    },
+    {
+     "t": 379.08,
+     "block": "b0019",
+     "line": 1
+    },
+    {
+     "t": 380.96,
+     "block": "b0019",
+     "line": 2
+    },
+    {
+     "t": 386.56,
+     "block": "b0021",
+     "line": 0
+    },
+    {
+     "t": 388.02,
+     "block": "b0021",
+     "line": 1
+    },
+    {
+     "t": 391.76,
+     "block": "b0021",
+     "line": 2
+    },
+    {
+     "t": 396.36,
+     "block": "b0023",
+     "line": 0
+    },
+    {
+     "t": 399.22,
+     "block": "b0023",
+     "line": 1
+    },
+    {
+     "t": 403.36,
+     "block": "b0023",
+     "line": 2
+    },
+    {
+     "t": 404.78,
+     "block": "b0003",
+     "line": 0
+    },
+    {
+     "t": 407.52,
+     "block": "b0003",
+     "line": 1
+    },
+    {
+     "t": 415.18,
+     "block": "b0003",
+     "line": 2
+    },
+    {
+     "t": 421.04,
+     "block": "b0005",
+     "line": 0
+    },
+    {
+     "t": 428.62,
+     "block": "b0005",
+     "line": 1
+    },
+    {
+     "t": 447.34,
+     "block": "b0005",
+     "line": 2
+    },
+    {
+     "t": 454.04,
+     "block": "b0007",
+     "line": 0
+    },
+    {
+     "t": 469.34,
+     "block": "b0007",
+     "line": 1
+    },
+    {
+     "t": 480.64,
+     "block": "b0007",
+     "line": 2
+    },
+    {
+     "t": 487.18,
+     "block": "b0009",
+     "line": 0
+    },
+    {
+     "t": 495.8,
+     "block": "b0009",
+     "line": 1
+    },
+    {
+     "t": 514.14,
+     "block": "b0009",
+     "line": 2
+    },
+    {
+     "t": 520.38,
+     "block": "b0011",
+     "line": 0
+    },
+    {
+     "t": 531.92,
+     "block": "b0011",
+     "line": 1
+    },
+    {
+     "t": 546.52,
+     "block": "b0011",
+     "line": 2
+    },
+    {
+     "t": 552.12,
+     "block": "b0013",
+     "line": 0
+    },
+    {
+     "t": 561.86,
+     "block": "b0013",
+     "line": 1
+    },
+    {
+     "t": 577.36,
+     "block": "b0013",
+     "line": 2
+    },
+    {
+     "t": 584.34,
+     "block": "b0015",
+     "line": 0
+    },
+    {
+     "t": 597.16,
+     "block": "b0015",
+     "line": 1
+    },
+    {
+     "t": 608.32,
+     "block": "b0015",
+     "line": 2
+    },
+    {
+     "t": 615.02,
+     "block": "b0017",
+     "line": 0
+    },
+    {
+     "t": 624.18,
+     "block": "b0017",
+     "line": 1
+    },
+    {
+     "t": 631.96,
+     "block": "b0017",
+     "line": 2
+    },
+    {
+     "t": 640.74,
+     "block": "b0017",
+     "line": 3
+    },
+    {
+     "t": 646.28,
+     "block": "b0019",
+     "line": 0
+    },
+    {
+     "t": 656.36,
+     "block": "b0019",
+     "line": 1
+    },
+    {
+     "t": 669.5,
+     "block": "b0019",
+     "line": 2
+    },
+    {
+     "t": 675.92,
+     "block": "b0021",
+     "line": 0
+    },
+    {
+     "t": 682.7,
+     "block": "b0021",
+     "line": 1
+    },
+    {
+     "t": 692.3,
+     "block": "b0021",
+     "line": 2
+    },
+    {
+     "t": 712.66,
+     "block": "b0023",
+     "line": 0
+    },
+    {
+     "t": 725.04,
+     "block": "b0023",
+     "line": 1
+    },
+    {
+     "t": 737.94,
+     "block": "b0023",
+     "line": 2
+    }
+   ]
+  },
+  {
    "id": "pauline-bishop.ayad",
    "item": "pauline-bishop",
    "cantor": "ayad",
@@ -712,6 +1238,44 @@
     },
     {
      "t": 82.58,
+     "block": "b0112",
+     "line": 4
+    }
+   ]
+  },
+  {
+   "id": "pauline-bishop.hics.joyful",
+   "item": "pauline-bishop",
+   "cantor": "hics",
+   "tone": "joyful",
+   "src": "audio/st-basil/pauline-bishop.hics.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Major_Feasts_of_the_Lord/Resurrection/Higher_Institute_of_Coptic_Studies/10.Piehmot_Ghar.1104.mp3",
+   "duration": 79.67,
+   "bytes": 240230,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 1.26,
+     "block": "b0112",
+     "line": 0
+    },
+    {
+     "t": 17.16,
+     "block": "b0112",
+     "line": 1
+    },
+    {
+     "t": 31.94,
+     "block": "b0112",
+     "line": 2
+    },
+    {
+     "t": 50.16,
+     "block": "b0112",
+     "line": 3
+    },
+    {
+     "t": 59.48,
      "block": "b0112",
      "line": 4
     }
@@ -948,6 +1512,285 @@
     },
     {
      "t": 120.46,
+     "block": "b0147",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "synaxarium-trisagion.ayad.joyful",
+   "item": "synaxarium-trisagion",
+   "cantor": "ayad",
+   "tone": "joyful",
+   "src": "audio/st-basil/synaxarium-trisagion.ayad.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Major_Feasts_of_the_Lord/Resurrection/Ibrahim_Ayad/Part_3/03.Agios.1133.mp3",
+   "duration": 228.99,
+   "bytes": 3665013,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 94.54,
+     "block": "b0144",
+     "line": 0
+    },
+    {
+     "t": 103.24,
+     "block": "b0144",
+     "line": 1
+    },
+    {
+     "t": 106.2,
+     "block": "b0144",
+     "line": 2
+    },
+    {
+     "t": 118.04,
+     "block": "b0144",
+     "line": 3
+    },
+    {
+     "t": 127.12,
+     "block": "b0145",
+     "line": 0
+    },
+    {
+     "t": 129.5,
+     "block": "b0145",
+     "line": 1
+    },
+    {
+     "t": 133.06,
+     "block": "b0145",
+     "line": 2
+    },
+    {
+     "t": 145.42,
+     "block": "b0145",
+     "line": 3
+    },
+    {
+     "t": 154.64,
+     "block": "b0146",
+     "line": 0
+    },
+    {
+     "t": 157.4,
+     "block": "b0146",
+     "line": 1
+    },
+    {
+     "t": 160.74,
+     "block": "b0146",
+     "line": 2
+    },
+    {
+     "t": 175.36,
+     "block": "b0146",
+     "line": 3
+    },
+    {
+     "t": 181.9,
+     "block": "b0147",
+     "line": 0
+    },
+    {
+     "t": 190.7,
+     "block": "b0147",
+     "line": 1
+    },
+    {
+     "t": 200.96,
+     "block": "b0147",
+     "line": 2
+    },
+    {
+     "t": 207.66,
+     "block": "b0147",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "synaxarium-trisagion.gad.joyful",
+   "item": "synaxarium-trisagion",
+   "cantor": "gad",
+   "tone": "joyful",
+   "src": "audio/st-basil/synaxarium-trisagion.gad.joyful.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Gad_Lewis/18_The_Trisagion_-_Festive.mp3",
+   "duration": 209.89,
+   "bytes": 3359479,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 10.92,
+     "block": "b0144",
+     "line": 0
+    },
+    {
+     "t": 94.24,
+     "block": "b0144",
+     "line": 1
+    },
+    {
+     "t": 97.58,
+     "block": "b0144",
+     "line": 2
+    },
+    {
+     "t": 108.62,
+     "block": "b0144",
+     "line": 3
+    },
+    {
+     "t": 117.9,
+     "block": "b0145",
+     "line": 0
+    },
+    {
+     "t": 120.68,
+     "block": "b0145",
+     "line": 1
+    },
+    {
+     "t": 124.48,
+     "block": "b0145",
+     "line": 2
+    },
+    {
+     "t": 134.94,
+     "block": "b0145",
+     "line": 3
+    },
+    {
+     "t": 144.64,
+     "block": "b0146",
+     "line": 0
+    },
+    {
+     "t": 146.68,
+     "block": "b0146",
+     "line": 1
+    },
+    {
+     "t": 150.76,
+     "block": "b0146",
+     "line": 2
+    },
+    {
+     "t": 164.16,
+     "block": "b0146",
+     "line": 3
+    },
+    {
+     "t": 176.08,
+     "block": "b0147",
+     "line": 0
+    },
+    {
+     "t": 184.54,
+     "block": "b0147",
+     "line": 1
+    },
+    {
+     "t": 194.58,
+     "block": "b0147",
+     "line": 2
+    },
+    {
+     "t": 200.56,
+     "block": "b0147",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "synaxarium-trisagion.ayad.palm",
+   "item": "synaxarium-trisagion",
+   "cantor": "ayad",
+   "tone": "palm",
+   "src": "audio/st-basil/synaxarium-trisagion.ayad.palm.mp3",
+   "origin": "https://media.tasbeha.org/mp3/Hymns/Major_Feasts_of_the_Lord/Palm_Sunday/Ibrahim_Ayad/41_Agios_-_Festive%2C_Long_Ending.mp3",
+   "duration": 333.45,
+   "bytes": 5336470,
+   "cuesSource": "auto",
+   "cues": [
+    {
+     "t": 90.82,
+     "block": "b0144",
+     "line": 0
+    },
+    {
+     "t": 137.46,
+     "block": "b0144",
+     "line": 1
+    },
+    {
+     "t": 201.46,
+     "block": "b0144",
+     "line": 2
+    },
+    {
+     "t": 222.96,
+     "block": "b0144",
+     "line": 3
+    },
+    {
+     "t": 233.42,
+     "block": "b0145",
+     "line": 0
+    },
+    {
+     "t": 236.4,
+     "block": "b0145",
+     "line": 1
+    },
+    {
+     "t": 239.54,
+     "block": "b0145",
+     "line": 2
+    },
+    {
+     "t": 251.54,
+     "block": "b0145",
+     "line": 3
+    },
+    {
+     "t": 261.32,
+     "block": "b0146",
+     "line": 0
+    },
+    {
+     "t": 264.38,
+     "block": "b0146",
+     "line": 1
+    },
+    {
+     "t": 267.92,
+     "block": "b0146",
+     "line": 2
+    },
+    {
+     "t": 283.52,
+     "block": "b0146",
+     "line": 3
+    },
+    {
+     "t": 296.4,
+     "block": "b0147",
+     "line": 0
+    },
+    {
+     "t": 305.3,
+     "block": "b0147",
+     "line": 1
+    },
+    {
+     "t": 316.06,
+     "block": "b0147",
+     "line": 2
+    },
+    {
+     "t": 323.0,
      "block": "b0147",
      "line": 3
     }

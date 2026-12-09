@@ -33,21 +33,27 @@ describe("toneForDay", () => {
   it("Palm Sunday has its own tune; Holy Week is sorrowful", () => {
     expect(toneForDay(fromEaster(2026, -7))).toBe("palm");
     expect(toneForDay(fromEaster(2026, -3))).toBe("sorrowful"); // Covenant Thursday
+    expect(toneForDay(fromEaster(2026, -1))).toBe("annual"); // Bright Saturday: mixed, no single tune
   });
-  it("Great Lent: weekdays lenten, Saturdays annual", () => {
+  it("Great Lent is lenten, weekdays and weekends", () => {
     const wed = fromEaster(2026, -25); // a Wednesday in Lent
     expect(wed.weekday).toBe(3);
     expect(toneForDay(wed)).toBe("lenten");
     const sat = fromEaster(2026, -22);
     expect(sat.weekday).toBe(6);
-    expect(toneForDay(sat)).toBe("annual");
+    expect(toneForDay(sat)).toBe("lenten");
   });
-  it("Fast of Nineveh is lenten", () => {
+  it("Fast and Feast of Jonah are lenten", () => {
     expect(toneForDay(fromEaster(2026, -69))).toBe("lenten");
+    expect(toneForDay(fromEaster(2026, -66))).toBe("lenten"); // Feast of Jonah (Thursday)
+    expect(toneForDay(fromEaster(2026, -65))).not.toBe("lenten");
   });
-  it("Nayrouz to the Cross is joyful", () => {
+  it("Nayrouz until the Cross is joyful; the Cross feasts use the Palm Sunday tune", () => {
     expect(toneForDay(cop(1743, M.Thout, 1))).toBe("joyful");
-    expect(toneForDay(cop(1743, M.Thout, 19))).toBe("joyful");
+    expect(toneForDay(cop(1743, M.Thout, 16))).toBe("joyful");
+    expect(toneForDay(cop(1743, M.Thout, 17))).toBe("palm");
+    expect(toneForDay(cop(1743, M.Thout, 19))).toBe("palm");
+    expect(toneForDay(cop(1742, M.Paremhat, 10))).toBe("palm");
     expect(toneForDay(cop(1743, M.Thout, 25))).toBe("annual");
   });
   it("an ordinary day is annual", () => {

@@ -28,6 +28,15 @@ describe("audio manifest (st-basil)", () => {
     }
   });
 
+  it("has at most one recording per item, cantor and tune; ids say which", () => {
+    const keys = m.recordings.map((r) => `${r.item}|${r.cantor}|${r.tone}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const r of m.recordings) {
+      const expected = r.tone === "annual" ? `${r.item}.${r.cantor}` : `${r.item}.${r.cantor}.${r.tone}`;
+      expect(r.id).toBe(expected);
+    }
+  });
+
   it("lists recordings in liturgy order", () => {
     const idx = m.recordings.map((r) => order.indexOf(r.item));
     expect(idx).toEqual([...idx].sort((a, b) => a - b));
