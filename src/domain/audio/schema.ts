@@ -14,7 +14,7 @@ export const Recording = z.object({
   id: z.string(), // "<item>.<cantor>"
   item: z.string(), // Item id
   cantor: z.string(), // key into cantors
-  src: z.string(), // path relative to the app root, e.g. "audio/st-basil/tai-shori.ayad.m4a"
+  src: z.string(), // path relative to the app root, e.g. "audio/st-basil/tai-shori.ayad.mp3"
   origin: z.string().url().optional(), // where the original came from
   duration: z.number().positive(), // seconds
   bytes: z.number().int().positive().optional(),

@@ -15,10 +15,10 @@
    "id": "blessing-hymn.ayad",
    "item": "blessing-hymn",
    "cantor": "ayad",
-   "src": "audio/st-basil/blessing-hymn.ayad.m4a",
+   "src": "audio/st-basil/blessing-hymn.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/1_-_Procession_of_the_Lamb/02.Hymn_of_Blessing-Ten-oo-osht.mp3",
-   "duration": 190.3,
-   "bytes": 994160,
+   "duration": 190.33,
+   "bytes": 3050055,
    "cuesSource": "auto",
    "cues": [
     {
@@ -42,10 +42,10 @@
    "id": "lamb-procession.ayad",
    "item": "lamb-procession",
    "cantor": "ayad",
-   "src": "audio/st-basil/lamb-procession.ayad.m4a",
+   "src": "audio/st-basil/lamb-procession.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/01.Offertory-Oblations.2133.mp3",
-   "duration": 35.33,
-   "bytes": 187309,
+   "duration": 35.35,
+   "bytes": 851448,
    "cuesSource": "auto",
    "cues": [
     {
@@ -69,10 +69,10 @@
    "id": "alleluia-fai-pe.ayad",
    "item": "alleluia-fai-pe",
    "cantor": "ayad",
-   "src": "audio/st-basil/alleluia-fai-pe.ayad.m4a",
+   "src": "audio/st-basil/alleluia-fai-pe.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/1_-_Procession_of_the_Lamb/05.Alleluia_Fai_Pe_Pi-eho-oo.mp3",
-   "duration": 87.41,
-   "bytes": 457690,
+   "duration": 87.43,
+   "bytes": 1403714,
    "cuesSource": "auto",
    "cues": [
     {
@@ -106,10 +106,10 @@
    "id": "alleluia-je-efmevi.ayad",
    "item": "alleluia-je-efmevi",
    "cantor": "ayad",
-   "src": "audio/st-basil/alleluia-je-efmevi.ayad.m4a",
+   "src": "audio/st-basil/alleluia-je-efmevi.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/1_-_Procession_of_the_Lamb/06.Alleluia_Je_Ef-mevee.mp3",
-   "duration": 95.64,
-   "bytes": 498193,
+   "duration": 95.66,
+   "bytes": 1535371,
    "cuesSource": "auto",
    "cues": [
     {
@@ -138,10 +138,10 @@
    "id": "deacon-response-offertory.ayad",
    "item": "deacon-response-offertory",
    "cantor": "ayad",
-   "src": "audio/st-basil/deacon-response-offertory.ayad.m4a",
+   "src": "audio/st-basil/deacon-response-offertory.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/02.One_is_the_holy.2134.mp3",
-   "duration": 233.68,
-   "bytes": 1241396,
+   "duration": 229.18,
+   "bytes": 5161847,
    "cuesSource": "auto",
    "cues": [
     {
@@ -290,10 +290,10 @@
    "id": "thanksgiving.ayad",
    "item": "thanksgiving",
    "cantor": "ayad",
-   "src": "audio/st-basil/thanksgiving.ayad.m4a",
+   "src": "audio/st-basil/thanksgiving.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/04.Pray_that_God.2136.mp3",
-   "duration": 292.95,
-   "bytes": 1531264,
+   "duration": 292.97,
+   "bytes": 7034232,
    "cuesSource": "auto",
    "cues": [
     {
@@ -352,10 +352,10 @@
    "id": "sotis-amen.ayad",
    "item": "sotis-amen",
    "cantor": "ayad",
-   "src": "audio/st-basil/sotis-amen.ayad.m4a",
+   "src": "audio/st-basil/sotis-amen.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/01.Sotees.mp3",
-   "duration": 208.48,
-   "bytes": 1082302,
+   "duration": 208.51,
+   "bytes": 3341003,
    "cuesSource": "auto",
    "cues": [
     {
@@ -369,10 +369,10 @@
    "id": "ni-saviv.ayad",
    "item": "ni-saviv",
    "cantor": "ayad",
-   "src": "audio/st-basil/ni-saviv.ayad.m4a",
+   "src": "audio/st-basil/ni-saviv.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/02.Nisavev_Teroo.mp3",
-   "duration": 542.38,
-   "bytes": 2820440,
+   "duration": 542.41,
+   "bytes": 8681285,
    "cuesSource": "auto",
    "cues": [
     {
@@ -406,10 +406,10 @@
    "id": "tai-shori.ayad",
    "item": "tai-shori",
    "cantor": "ayad",
-   "src": "audio/st-basil/tai-shori.ayad.m4a",
+   "src": "audio/st-basil/tai-shori.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/03.Tai-shori.mp3",
-   "duration": 206.03,
-   "bytes": 1072849,
+   "duration": 206.05,
+   "bytes": 3301667,
    "cuesSource": "auto",
    "cues": [
     {
@@ -438,10 +438,10 @@
    "id": "ti-shori.ayad",
    "item": "ti-shori",
    "cantor": "ayad",
-   "src": "audio/st-basil/ti-shori.ayad.m4a",
+   "src": "audio/st-basil/ti-shori.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/04.Tee-shori.mp3",
-   "duration": 107.31,
-   "bytes": 560086,
+   "duration": 107.34,
+   "bytes": 1722199,
    "cuesSource": "auto",
    "cues": [
     {
@@ -465,10 +465,10 @@
    "id": "hitenies.ayad",
    "item": "hitenies",
    "cantor": "ayad",
-   "src": "audio/st-basil/hitenies.ayad.m4a",
+   "src": "audio/st-basil/hitenies.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/05.Hymn_of_the_Intercessions.mp3",
-   "duration": 735.66,
-   "bytes": 3830217,
+   "duration": 735.69,
+   "bytes": 11775789,
    "cuesSource": "auto",
    "cues": [
     {
@@ -647,10 +647,10 @@
    "id": "pauline-bishop.ayad",
    "item": "pauline-bishop",
    "cantor": "ayad",
-   "src": "audio/st-basil/pauline-bishop.ayad.m4a",
+   "src": "audio/st-basil/pauline-bishop.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/07.Pi-ehmot_Ghar.mp3",
-   "duration": 102.56,
-   "bytes": 533439,
+   "duration": 102.58,
+   "bytes": 1646130,
    "cuesSource": "auto",
    "cues": [
     {
@@ -684,10 +684,10 @@
    "id": "catholicon.ayad",
    "item": "catholicon",
    "cantor": "ayad",
-   "src": "audio/st-basil/catholicon.ayad.m4a",
+   "src": "audio/st-basil/catholicon.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/09.Catholic_Response-Apit-jeek_Evol.mp3",
-   "duration": 990.36,
-   "bytes": 5168851,
+   "duration": 990.38,
+   "bytes": 15850891,
    "cuesSource": "auto",
    "cues": [
     {
@@ -791,10 +791,10 @@
    "id": "praxis.ayad",
    "item": "praxis",
    "cantor": "ayad",
-   "src": "audio/st-basil/praxis.ayad.m4a",
+   "src": "audio/st-basil/praxis.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/11.Praxis_Response-Shere_ne_Maria.mp3",
-   "duration": 523.86,
-   "bytes": 2732287,
+   "duration": 523.89,
+   "bytes": 8386976,
    "cuesSource": "auto",
    "cues": [
     {
@@ -828,10 +828,10 @@
    "id": "synaxarium-trisagion.ayad",
    "item": "synaxarium-trisagion",
    "cantor": "ayad",
-   "src": "audio/st-basil/synaxarium-trisagion.ayad.m4a",
+   "src": "audio/st-basil/synaxarium-trisagion.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/17.Hymn_of_the_Trisagion.mp3",
-   "duration": 130.12,
-   "bytes": 737485,
+   "duration": 130.14,
+   "bytes": 2087077,
    "cuesSource": "auto",
    "cues": [
     {
@@ -920,10 +920,10 @@
    "id": "gospel-response.ayad",
    "item": "gospel-response",
    "cantor": "ayad",
-   "src": "audio/st-basil/gospel-response.ayad.m4a",
+   "src": "audio/st-basil/gospel-response.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/18.Gospel_Response.mp3",
-   "duration": 295.73,
-   "bytes": 1605599,
+   "duration": 295.76,
+   "bytes": 4736938,
    "cuesSource": "auto",
    "cues": [
     {
@@ -982,10 +982,10 @@
    "id": "litany-peace.ayad",
    "item": "litany-peace",
    "cantor": "ayad",
-   "src": "audio/st-basil/litany-peace.ayad.m4a",
+   "src": "audio/st-basil/litany-peace.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/07.Litany_for_the_Peace.2138.mp3",
-   "duration": 48.65,
-   "bytes": 256182,
+   "duration": 48.67,
+   "bytes": 1171128,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1009,10 +1009,10 @@
    "id": "litany-fathers.ayad",
    "item": "litany-fathers",
    "cantor": "ayad",
-   "src": "audio/st-basil/litany-fathers.ayad.m4a",
+   "src": "audio/st-basil/litany-fathers.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/08.Litany_for_the_Fathers.2139.mp3",
-   "duration": 165.58,
-   "bytes": 869375,
+   "duration": 165.6,
+   "bytes": 3977400,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1036,10 +1036,10 @@
    "id": "litany-assemblies.ayad",
    "item": "litany-assemblies",
    "cantor": "ayad",
-   "src": "audio/st-basil/litany-assemblies.ayad.m4a",
+   "src": "audio/st-basil/litany-assemblies.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/2_-_Liturgy_of_the_Word/09.Litany_for_the_Assemblies.2140.mp3",
-   "duration": 34.15,
-   "bytes": 180194,
+   "duration": 34.18,
+   "bytes": 823224,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1068,10 +1068,10 @@
    "id": "reconciliation.ayad",
    "item": "reconciliation",
    "cantor": "ayad",
-   "src": "audio/st-basil/reconciliation.ayad.m4a",
+   "src": "audio/st-basil/reconciliation.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/02.Reconciliation_Prayer.2143.mp3",
-   "duration": 102.87,
-   "bytes": 548684,
+   "duration": 99.67,
+   "bytes": 2151420,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1095,10 +1095,10 @@
    "id": "aspasmos-adam.ayad",
    "item": "aspasmos-adam",
    "cantor": "ayad",
-   "src": "audio/st-basil/aspasmos-adam.ayad.m4a",
+   "src": "audio/st-basil/aspasmos-adam.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/05.Adam_Aspasmos-Ounof_Emmo.mp3",
-   "duration": 1232.69,
-   "bytes": 6800797,
+   "duration": 1232.72,
+   "bytes": 19728275,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1182,10 +1182,10 @@
    "id": "aspasasthe.ayad",
    "item": "aspasasthe",
    "cantor": "ayad",
-   "src": "audio/st-basil/aspasasthe.ayad.m4a",
+   "src": "audio/st-basil/aspasasthe.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/04.Great_one_another.2144.mp3",
-   "duration": 172.42,
-   "bytes": 911373,
+   "duration": 172.44,
+   "bytes": 4141570,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1344,10 +1344,10 @@
    "id": "hiten-ni-presvia.ayad",
    "item": "hiten-ni-presvia",
    "cantor": "ayad",
-   "src": "audio/st-basil/hiten-ni-presvia.ayad.m4a",
+   "src": "audio/st-basil/hiten-ni-presvia.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/08.Hiten_Epresvia-St.Basil.mp3",
-   "duration": 278.62,
-   "bytes": 1563883,
+   "duration": 278.65,
+   "bytes": 4463175,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1386,10 +1386,10 @@
    "id": "axion.ayad",
    "item": "axion",
    "cantor": "ayad",
-   "src": "audio/st-basil/axion.ayad.m4a",
+   "src": "audio/st-basil/axion.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/15.Anaphora-Amen.mp3",
-   "duration": 122.25,
-   "bytes": 657042,
+   "duration": 129.1,
+   "bytes": 2572063,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1413,10 +1413,10 @@
    "id": "aspasmos-watos.ayad",
    "item": "aspasmos-watos",
    "cantor": "ayad",
-   "src": "audio/st-basil/aspasmos-watos.ayad.m4a",
+   "src": "audio/st-basil/aspasmos-watos.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/10.Watos_Aspasmos-Epchois.mp3",
-   "duration": 802.8,
-   "bytes": 4340407,
+   "duration": 802.82,
+   "bytes": 12849921,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1470,10 +1470,10 @@
    "id": "ni-cherubim.ayad",
    "item": "ni-cherubim",
    "cantor": "ayad",
-   "src": "audio/st-basil/ni-cherubim.ayad.m4a",
+   "src": "audio/st-basil/ni-cherubim.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/14.Ni-sherubim.mp3",
-   "duration": 195.48,
-   "bytes": 1051119,
+   "duration": 195.5,
+   "bytes": 3132811,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1502,10 +1502,10 @@
    "id": "incarnation.ayad",
    "item": "incarnation",
    "cantor": "ayad",
-   "src": "audio/st-basil/incarnation.ayad.m4a",
+   "src": "audio/st-basil/incarnation.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/16.Anaphora-Amen_Tinahti.mp3",
-   "duration": 44.83,
-   "bytes": 246498,
+   "duration": 44.85,
+   "bytes": 722440,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1519,10 +1519,10 @@
    "id": "resurrection.ayad",
    "item": "resurrection",
    "cantor": "ayad",
-   "src": "audio/st-basil/resurrection.ayad.m4a",
+   "src": "audio/st-basil/resurrection.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/17.Anaphora-Kata_Tou_Eleos-St.Basil.mp3",
-   "duration": 66.67,
-   "bytes": 367325,
+   "duration": 66.69,
+   "bytes": 1071854,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1536,10 +1536,10 @@
    "id": "institution.ayad",
    "item": "institution",
    "cantor": "ayad",
-   "src": "audio/st-basil/institution.ayad.m4a",
+   "src": "audio/st-basil/institution.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/19.Institution-Alithos-St.Basil.mp3",
-   "duration": 48.43,
-   "bytes": 252943,
+   "duration": 48.46,
+   "bytes": 780119,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1553,10 +1553,10 @@
    "id": "signing-bread.ayad",
    "item": "signing-bread",
    "cantor": "ayad",
-   "src": "audio/st-basil/signing-bread.ayad.m4a",
+   "src": "audio/st-basil/signing-bread.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/22.Institution-Body-Pistev-omen.mp3",
-   "duration": 109.9,
-   "bytes": 574547,
+   "duration": 109.95,
+   "bytes": 1759652,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1575,10 +1575,10 @@
    "id": "signing-cup.ayad",
    "item": "signing-cup",
    "cantor": "ayad",
-   "src": "audio/st-basil/signing-cup.ayad.m4a",
+   "src": "audio/st-basil/signing-cup.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/24.Institution-Blood-Ke_Palin_Pistev-omen.mp3",
-   "duration": 108.62,
-   "bytes": 566913,
+   "duration": 108.67,
+   "bytes": 1739171,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1597,10 +1597,10 @@
    "id": "amen-ton-thanaton.ayad",
    "item": "amen-ton-thanaton",
    "cantor": "ayad",
-   "src": "audio/st-basil/amen-ton-thanaton.ayad.m4a",
+   "src": "audio/st-basil/amen-ton-thanaton.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/26.Institution-Ton_Thanaton.mp3",
-   "duration": 171.86,
-   "bytes": 896245,
+   "duration": 171.89,
+   "bytes": 2754976,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1644,10 +1644,10 @@
    "id": "epiclesis.ayad",
    "item": "epiclesis",
    "cantor": "ayad",
-   "src": "audio/st-basil/epiclesis.ayad.m4a",
+   "src": "audio/st-basil/epiclesis.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/07.Epiclesis.2147.mp3",
-   "duration": 188.57,
-   "bytes": 984008,
+   "duration": 177.89,
+   "bytes": 3467559,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1666,10 +1666,10 @@
    "id": "make-us-worthy.ayad",
    "item": "make-us-worthy",
    "cantor": "ayad",
-   "src": "audio/st-basil/make-us-worthy.ayad.m4a",
+   "src": "audio/st-basil/make-us-worthy.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/30.Kerie_Leison_3x.mp3",
-   "duration": 43.23,
-   "bytes": 226009,
+   "duration": 43.26,
+   "bytes": 696945,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1683,10 +1683,10 @@
    "id": "int-peace.ayad",
    "item": "int-peace",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-peace.ayad.m4a",
+   "src": "audio/st-basil/int-peace.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/08.Litany_for_the_Peace.2148.mp3",
-   "duration": 106.24,
-   "bytes": 555805,
+   "duration": 104.02,
+   "bytes": 2327743,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1705,10 +1705,10 @@
    "id": "int-fathers.ayad",
    "item": "int-fathers",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-fathers.ayad.m4a",
+   "src": "audio/st-basil/int-fathers.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/09.Litany_for_the_Fathers.2149.mp3",
-   "duration": 154.29,
-   "bytes": 806920,
+   "duration": 152.06,
+   "bytes": 3480895,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1742,10 +1742,10 @@
    "id": "int-place.ayad",
    "item": "int-place",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-place.ayad.m4a",
+   "src": "audio/st-basil/int-place.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/11.Litany_for_the_Place.2151.mp3",
-   "duration": 170.13,
-   "bytes": 890784,
+   "duration": 167.9,
+   "bytes": 3861055,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1769,10 +1769,10 @@
    "id": "int-mercy.ayad",
    "item": "int-mercy",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-mercy.ayad.m4a",
+   "src": "audio/st-basil/int-mercy.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/33.7_Short_Litanies-Eleison_Emas.mp3",
-   "duration": 39.45,
-   "bytes": 206135,
+   "duration": 39.47,
+   "bytes": 636341,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1786,10 +1786,10 @@
    "id": "int-waters.ayad",
    "item": "int-waters",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-waters.ayad.m4a",
+   "src": "audio/st-basil/int-waters.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/12.Litany_for_the_Waters.2152.mp3",
-   "duration": 158.15,
-   "bytes": 826544,
+   "duration": 155.93,
+   "bytes": 3573631,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1833,10 +1833,10 @@
    "id": "int-seeds.ayad",
    "item": "int-seeds",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-seeds.ayad.m4a",
+   "src": "audio/st-basil/int-seeds.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/13.Litany_for_the_Plants.2153.mp3",
-   "duration": 158.59,
-   "bytes": 828123,
+   "duration": 156.36,
+   "bytes": 3583999,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1880,10 +1880,10 @@
    "id": "int-airs.ayad",
    "item": "int-airs",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-airs.ayad.m4a",
+   "src": "audio/st-basil/int-airs.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/14.Litany_for_the_Fruits.2154.mp3",
-   "duration": 151.46,
-   "bytes": 790808,
+   "duration": 149.23,
+   "bytes": 3412927,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1927,10 +1927,10 @@
    "id": "int-oblations.ayad",
    "item": "int-oblations",
    "cantor": "ayad",
-   "src": "audio/st-basil/int-oblations.ayad.m4a",
+   "src": "audio/st-basil/int-oblations.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/15.Litany_for_the_Oblations.2155.mp3",
-   "duration": 98.18,
-   "bytes": 513068,
+   "duration": 95.95,
+   "bytes": 2134207,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1949,10 +1949,10 @@
    "id": "diptych.ayad",
    "item": "diptych",
    "cantor": "ayad",
-   "src": "audio/st-basil/diptych.ayad.m4a",
+   "src": "audio/st-basil/diptych.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/22.Let_those_who_read.2162.mp3",
-   "duration": 85.44,
-   "bytes": 446594,
+   "duration": 85.46,
+   "bytes": 2054146,
    "cuesSource": "auto",
    "cues": [
     {
@@ -1976,10 +1976,10 @@
    "id": "pi-nishti.ayad",
    "item": "pi-nishti",
    "cantor": "ayad",
-   "src": "audio/st-basil/pi-nishti.ayad.m4a",
+   "src": "audio/st-basil/pi-nishti.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/24.The_Great_Abba_Antony.2164.mp3",
-   "duration": 265.75,
-   "bytes": 1393656,
+   "duration": 265.78,
+   "bytes": 6381634,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2093,10 +2093,10 @@
    "id": "erepou-esmou.ayad",
    "item": "erepou-esmou",
    "cantor": "ayad",
-   "src": "audio/st-basil/erepou-esmou.ayad.m4a",
+   "src": "audio/st-basil/erepou-esmou.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/36.Ere_Pou-esmo.mp3",
-   "duration": 210.34,
-   "bytes": 1098157,
+   "duration": 210.36,
+   "bytes": 3370630,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2120,10 +2120,10 @@
    "id": "hos-een.ayad",
    "item": "hos-een",
    "cantor": "ayad",
-   "src": "audio/st-basil/hos-een.ayad.m4a",
+   "src": "audio/st-basil/hos-een.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/38.Ospereen.mp3",
-   "duration": 154.38,
-   "bytes": 805627,
+   "duration": 154.41,
+   "bytes": 2475361,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2147,10 +2147,10 @@
    "id": "thanksgiving-again.ayad",
    "item": "thanksgiving-again",
    "cantor": "ayad",
-   "src": "audio/st-basil/thanksgiving-again.ayad.m4a",
+   "src": "audio/st-basil/thanksgiving-again.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/41.Intro_to_Fraction-Amen.mp3",
-   "duration": 26.25,
-   "bytes": 137786,
+   "duration": 26.28,
+   "bytes": 425271,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2169,10 +2169,10 @@
    "id": "lords-prayer.ayad",
    "item": "lords-prayer",
    "cantor": "ayad",
-   "src": "audio/st-basil/lords-prayer.ayad.m4a",
+   "src": "audio/st-basil/lords-prayer.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/47.Khen_Pikhrestos.mp3",
-   "duration": 151.62,
-   "bytes": 791136,
+   "duration": 151.67,
+   "bytes": 2427132,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2266,10 +2266,10 @@
    "id": "awashy.ayad",
    "item": "awashy",
    "cantor": "ayad",
-   "src": "audio/st-basil/awashy.ayad.m4a",
+   "src": "audio/st-basil/awashy.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/50.Amen.Kerie_Leison_3x.mp3",
-   "duration": 46.19,
-   "bytes": 241710,
+   "duration": 46.21,
+   "bytes": 744174,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2283,10 +2283,10 @@
    "id": "ta-agia.ayad",
    "item": "ta-agia",
    "cantor": "ayad",
-   "src": "audio/st-basil/ta-agia.ayad.m4a",
+   "src": "audio/st-basil/ta-agia.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/51.Eiso_Pan-agios.mp3",
-   "duration": 122.44,
-   "bytes": 638440,
+   "duration": 122.46,
+   "bytes": 1964197,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2305,10 +2305,10 @@
    "id": "soma-agion.ayad",
    "item": "soma-agion",
    "cantor": "ayad",
-   "src": "audio/st-basil/soma-agion.ayad.m4a",
+   "src": "audio/st-basil/soma-agion.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/53.Confession-First_Amen.mp3",
-   "duration": 174.81,
-   "bytes": 911583,
+   "duration": 174.89,
+   "bytes": 2798698,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2332,10 +2332,10 @@
    "id": "deacon-confession.ayad",
    "item": "deacon-confession",
    "cantor": "ayad",
-   "src": "audio/st-basil/deacon-confession.ayad.m4a",
+   "src": "audio/st-basil/deacon-confession.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Deacon_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/28.Confession.2168.mp3",
-   "duration": 356.38,
-   "bytes": 1861031,
+   "duration": 356.4,
+   "bytes": 8556610,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2379,10 +2379,10 @@
    "id": "psalm-150.ayad",
    "item": "psalm-150",
    "cantor": "ayad",
-   "src": "audio/st-basil/psalm-150.ayad.m4a",
+   "src": "audio/st-basil/psalm-150.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/56.Psalm_150.mp3",
-   "duration": 960.39,
-   "bytes": 5024945,
+   "duration": 960.42,
+   "bytes": 15371469,
    "cuesSource": "auto",
    "cues": [
     {
@@ -2581,10 +2581,10 @@
    "id": "bi-oik.ayad",
    "item": "bi-oik",
    "cantor": "ayad",
-   "src": "audio/st-basil/bi-oik.ayad.m4a",
+   "src": "audio/st-basil/bi-oik.ayad.mp3",
    "origin": "https://media.tasbeha.org/mp3/Hymns/Annual/Congregation_Responses/Cantor_Ibrahim_Ayad/3_-_Liturgy_of_the_Believers/57.Pi-oik.2241.mp3",
-   "duration": 772.39,
-   "bytes": 4043197,
+   "duration": 772.41,
+   "bytes": 12363417,
    "cuesSource": "auto",
    "cues": [
     {
