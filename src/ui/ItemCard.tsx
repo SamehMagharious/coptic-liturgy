@@ -1,4 +1,5 @@
 import { memo, useState } from "react";
+import type { Tone } from "../domain/audio/schema";
 import type { PlacedItem } from "../domain/navigation";
 import { useApp } from "./AppContext";
 import { ConditionBadge } from "./ConditionBadge";
@@ -36,7 +37,7 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
         <div className="badges">
           {item.when && <ConditionBadge cond={item.when} active={active} />}
           {item.optional && <span className="badge opt">{t.optional}</span>}
-          {lib.has(item.id) && <PlayButton itemOpen={lib.playingItemId === item.id} onOpen={() => lib.open(item)} />}
+          {lib.has(item.id) && <PlayButton itemOpen={playingHere} tone={lib.toneOf(item.id)} onOpen={() => lib.open(item)} />}
           {!active && s.conditionalMode === "today" && !revealed && !playingHere && (
             <button className="link" onClick={() => setPeek(!peek)} aria-expanded={peek}>
               {peek ? t.hide : t.showAnyway}
@@ -63,14 +64,16 @@ function ItemCardImpl({ placed, current, onSelect }: Props) {
   );
 }
 
-function PlayButton({ itemOpen, onOpen }: { itemOpen: boolean; onOpen: () => void }) {
+function PlayButton({ itemOpen, tone, onOpen }: { itemOpen: boolean; tone: Tone | null; onOpen: () => void }) {
   const { t } = useApp();
+  // Items with several tunes say which one will play (the selected day's, by default).
+  const label = tone ? `${t.play} · ${t.tones[tone]}` : t.play;
   return itemOpen ? <OpenPlayButton /> : (
-    <button className="play-chip" onClick={onOpen} aria-label={t.play}>
+    <button className="play-chip" onClick={onOpen} aria-label={tone ? `${t.play}: ${t.toneLabel(tone)}` : t.play}>
       <svg viewBox="0 0 24 24" aria-hidden>
         <path d="M8 5.5v13l11-6.5z" />
       </svg>
-      {t.play}
+      {label}
     </button>
   );
 }

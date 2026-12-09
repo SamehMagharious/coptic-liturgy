@@ -8,8 +8,8 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Item } from "../domain/content/schema";
-import type { AudioManifest, Cue, Recording } from "../domain/audio/schema";
-import { loadAudioManifest, recordingsFor } from "../domain/audio/repository";
+import type { AudioManifest, Cue, Recording, Tone } from "../domain/audio/schema";
+import { loadAudioManifest, pickRecording, recordingsFor, tonesOf } from "../domain/audio/repository";
 import { cueIndexAt, effectiveCues, itemLines, lineKey, markNext, mergeDraft, timeOfLine, type ItemLine, type LineRef } from "../domain/audio/cues";
 import { player, type PlayerState } from "../platform/audio";
 import { timingsStore, useSavedTimings } from "../state/timings";
@@ -20,6 +20,9 @@ export interface PlaybackSession {
   item: Item;
   recording: Recording;
   recordings: Recording[];
+  /** The selected day's tune, and whether the playing recording is in it (or was chosen). */
+  dayTone: Tone;
+  toneMatched: boolean;
   lines: ItemLine[];
   cues: Cue[]; // cues in effect (draft while tapping)
   baseCues: Cue[]; // manifest's
@@ -33,6 +36,8 @@ interface Library {
   has(itemId: string): boolean;
   open(item: Item): void;
   playingItemId: string | null;
+  /** Tune the item's play button would start, when the item has more than one tune. */
+  toneOf(itemId: string): Tone | null;
 }
 
 interface Now {
@@ -41,7 +46,7 @@ interface Now {
   seekLine(ref: LineRef): void;
 }
 
-export const LibraryContext = createContext<Library>({ manifest: null, has: () => false, open: () => {}, playingItemId: null });
+export const LibraryContext = createContext<Library>({ manifest: null, has: () => false, open: () => {}, playingItemId: null, toneOf: () => null });
 export const NowContext = createContext<Now>({ session: null, cue: null, seekLine: () => {} });
 
 export const useLibrary = () => useContext(LibraryContext);
@@ -52,11 +57,20 @@ export function usePlayerState(): PlayerState {
 }
 
 /** All playback state, owned by App. */
-export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; en?: string }) => string; cantorName: (key: string) => string }) {
+export function usePlayback(opts: {
+  liturgyTitle: string;
+  L: (x: { ar: string; en?: string }) => string;
+  cantorName: (key: string) => string;
+  /** Tune of the selected day (the day picker's day, not necessarily today). */
+  dayTone: Tone;
+}) {
   const [manifest, setManifest] = useState<AudioManifest | null>(null);
   const [open, setOpen] = useState<{ item: Item; recId: string } | null>(null);
   const [timing, setTiming] = useState<TimingMode>("off");
   const [draft, setDraft] = useState<Cue[]>([]);
+  // Explicit tune/cantor choices, per item, for this app session only: reopening an item
+  // after a reload starts from the day's tune again.
+  const choices = useRef(new Map<string, string>());
 
   useEffect(() => {
     loadAudioManifest("st-basil").then(setManifest, () => setManifest(null));
@@ -70,8 +84,13 @@ export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; e
     if (!open || !recording) return null;
     const lines = itemLines(open.item);
     const cues = timing === "tapping" ? draft : effectiveCues(recording.cues, saved?.cues);
-    return { item: open.item, recording, recordings, lines, cues, baseCues: recording.cues, hasSaved: !!saved, timing, draft };
-  }, [open, recording, recordings, saved, timing, draft]);
+    const toneMatched = choices.current.has(open.item.id) || recording.tone === opts.dayTone;
+    return {
+      item: open.item, recording, recordings, dayTone: opts.dayTone, toneMatched,
+      lines, cues, baseCues: recording.cues, hasSaved: !!saved, timing, draft,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, recording, recordings, saved, timing, draft, opts.dayTone]);
 
   // load the chosen recording into the player
   const optsRef = useRef(opts);
@@ -93,7 +112,7 @@ export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; e
       has: (id) => !!manifest && manifest.recordings.some((r) => r.item === id),
       open: (item) => {
         if (!manifest) return;
-        const rec = recordingsFor(manifest, item.id)[0];
+        const rec = pickRecording(recordingsFor(manifest, item.id), opts.dayTone, choices.current.get(item.id))?.recording;
         if (!rec) return;
         setTiming("off");
         setDraft([]);
@@ -107,9 +126,15 @@ export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; e
         void player.play();
       },
       playingItemId: open?.item.id ?? null,
+      toneOf: (id) => {
+        if (!manifest) return null;
+        const recs = recordingsFor(manifest, id);
+        if (tonesOf(recs).length < 2) return null;
+        return pickRecording(recs, opts.dayTone, choices.current.get(id))?.recording.tone ?? null;
+      },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [manifest, open?.item.id],
+    [manifest, open?.item.id, open?.recId, opts.dayTone],
   );
 
   const cues = session?.cues;
@@ -146,6 +171,7 @@ export function usePlayback(opts: { liturgyTitle: string; L: (x: { ar: string; e
     chooseRecording(id: string) {
       const rec = recordings.find((r) => r.id === id);
       if (!open || !rec) return;
+      choices.current.set(open.item.id, id);
       setOpen({ ...open, recId: id });
       setTiming("off");
       setDraft([]);

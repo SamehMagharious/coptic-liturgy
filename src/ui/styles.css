@@ -365,6 +365,22 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 .pl-text { min-height: 40px; padding: 0 10px; border-radius: 10px; color: var(--red); font-weight: 600; font-size: 14px; }
 .pl-text:disabled { opacity: 0.4; }
 .pl-note { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.pl-tune {
+  align-self: flex-start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font: inherit; font-size: 12.5px;
+  font-weight: 700; color: var(--gold); background: var(--gold-bg); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pl-tune.on { background: var(--gold); color: #fff; }
+.pl-tone-note { margin: 6px 0 0; font-style: italic; }
+.pl-tunes { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+.pl-tune-opt {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; text-align: start;
+  padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+}
+.pl-tune-opt.on { border-color: var(--gold); background: var(--gold-bg); }
+.pl-tune-name { font-weight: 700; font-size: 14px; }
+.pl-tune-sub { grid-column: 1; font-size: 12px; color: var(--muted); }
+.pl-tune-today { grid-column: 2; grid-row: 1 / span 2; color: var(--gold); border-color: var(--gold); white-space: nowrap; }
 .pl-note.toast { margin: 6px 0 0; color: var(--gold); font-weight: 600; }
 .pl-error { margin: 6px 0 0; font-size: 13px; color: var(--red); }
 .pl-tap { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }

@@ -1,4 +1,15 @@
+import type { Tone } from "../domain/audio/schema";
 import type { UiLang } from "../state/settings";
+
+/** Plain Arabic tune names, shown next to the English ones. */
+const AR_TONE: Record<Tone, string> = {
+  annual: "سنوي",
+  joyful: "فرايحي",
+  kiahk: "كيهكي",
+  lenten: "صيامي",
+  palm: "شعانيني",
+  sorrowful: "حزايني",
+};
 
 const en = {
   appTitle: "St. Basil",
@@ -117,6 +128,22 @@ const en = {
   saveOffline: "Save offline",
   playError: "Couldn't play this recording. Check your connection.",
   recordings: "Recordings",
+  tunes: "Tunes",
+  tones: { annual: "Annual", joyful: "Joyful", kiahk: "Kiahk", lenten: "Lenten", palm: "Palm Sunday", sorrowful: "Sorrowful" },
+  toneWhen: {
+    annual: "Ordinary days",
+    joyful: "Feasts of the Lord, Holy Fifty Days",
+    kiahk: "Month of Kiahk",
+    lenten: "Lent weekdays",
+    palm: "Palm Sunday",
+    sorrowful: "Holy Week",
+  },
+  /** e.g. "Joyful tune · فرايحي" */
+  toneLabel: (tone: Tone) => `${en.tones[tone]} tune · ${AR_TONE[tone]}`,
+  todaysTune: "Today's tune",
+  daysTune: "Tune of the selected day",
+  noToneYet: (tone: Tone, playing: Tone) =>
+    `No ${en.tones[tone].toLowerCase()} recording yet — playing ${en.tones[playing].toLowerCase()}`,
 };
 
 type Strings = typeof en;
@@ -238,6 +265,20 @@ const ar: Strings = {
   saveOffline: "حفظ على الجهاز",
   playError: "تعذّر تشغيل التسجيل. تحقق من الاتصال.",
   recordings: "التسجيلات",
+  tunes: "الألحان",
+  tones: { annual: "السنوي", joyful: "الفرايحي", kiahk: "الكيهكي", lenten: "الصيامي", palm: "الشعانيني", sorrowful: "الحزايني" },
+  toneWhen: {
+    annual: "الأيام العادية",
+    joyful: "الأعياد السيدية والخماسين",
+    kiahk: "شهر كيهك",
+    lenten: "أيام الصوم الكبير",
+    palm: "أحد الشعانين",
+    sorrowful: "أسبوع الآلام",
+  },
+  toneLabel: (tone: Tone) => `اللحن ${ar.tones[tone]}`,
+  todaysTune: "لحن اليوم",
+  daysTune: "لحن اليوم المختار",
+  noToneYet: (tone: Tone, playing: Tone) => `لا يوجد تسجيل باللحن ${ar.tones[tone]} بعد — يُعرض اللحن ${ar.tones[playing]}`,
 };
 
 export const STRINGS: Record<UiLang, Strings> = { en, ar };

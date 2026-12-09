@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Liturgy } from "../domain/content/schema";
 import { loadLiturgy } from "../domain/content/repository";
 import { liturgicalContext } from "../domain/calendar/context";
+import { toneForDay } from "../domain/calendar/tone";
 import { fixedFromIso, todayFixed } from "../domain/calendar/coptic";
 import { placeItems, step } from "../domain/navigation";
 import { persisted, useSettings } from "../state/settings";
@@ -115,6 +116,7 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const dayTone = useMemo(() => toneForDay(day), [day]);
   const playback = usePlayback({
     liturgyTitle: ctx.L(liturgy?.title ?? { ar: "", en: "" }),
     L: ctx.L,
@@ -122,6 +124,7 @@ export function App() {
       const c = playback.library.manifest?.cantors[k];
       return c ? ctx.L(c) : k;
     },
+    dayTone,
   });
   useAutoScroll(playback.now.cue, !!playback.session && playback.session.timing === "off");
 

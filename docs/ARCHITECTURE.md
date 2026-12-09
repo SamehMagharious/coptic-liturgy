@@ -34,6 +34,14 @@
 - **User timings** (`state/timings.ts`): tap-along results stored per recording on the device; "Share timings" exports `{ recording, cuesSource: "manual", cues }` to paste into `content/audio`.
 - **Offline** (`public/sw.js`, registered by `platform/offline.ts` in production web builds only): audio is cache-first; the first play streams while the whole file is cached in the background; cached plays answer `Range` requests with 206 slices (required by iOS Safari). Navigations are network-first with an offline fallback; other files stale-while-revalidate. Bump `audio-v1` / `shell-v1` to invalidate. Service workers don't run in Capacitor's WebView, so native builds get the files from the app bundle (or a download step) instead.
 
+### Tunes (ألحان)
+- Each recording has a `tone`: annual (سنوي), joyful (فرايحي), kiahk (كيهكي), lenten (صيامي), palm (شعانيني) or sorrowful (حزايني).
+- `domain/calendar/tone.ts` → `toneForDay(ctx)`: one ordered rule table (first match wins) over the calendar tags; rules and sources in docs/TONES.md.
+- `domain/audio/repository.ts` → `pickRecording(recordings, dayTone, chosenId)`: the user's explicit choice → the day's tune → annual → first.
+  The day is the app's selected day (day picker), not necessarily today.
+- A choice made in the player's tune picker is remembered per item for the app session only (in memory); after a reload each item starts from the day's tune again.
+- UI: the play chip says which tune will play when an item has several; the player shows the tune (button → picker of all variations, marking the day's tune) and a note when the day's tune has no recording yet.
+
 ## Layers
 
 ```

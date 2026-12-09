@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { AudioManifest } from "../domain/audio/schema";
 import { formatTime, nextToMark } from "../domain/audio/cues";
+import { TONE_ORDER, tonesOf } from "../domain/audio/repository";
+import { fixedFromIso, todayFixed } from "../domain/calendar/coptic";
 import { player } from "../platform/audio";
 import { isSavedOffline, offlineSupported, saveOffline } from "../platform/offline";
 import { exportTimings } from "../state/timings";
@@ -26,7 +28,7 @@ const CHECK = "M5 12.5l4.5 4.5L19 7.5";
 const DOWN = "M12 4v11M7 10.5l5 5 5-5M5 20h14";
 
 export function PlayerBar({ session, actions, manifest }: { session: PlaybackSession; actions: Actions; manifest: AudioManifest }) {
-  const { t, L } = useApp();
+  const { t, L, settings } = useApp();
   const st = usePlayerState();
   const [panel, setPanel] = useState(false);
   const [offline, setOffline] = useState<"no" | "yes" | "saving" | "na">("na");
@@ -56,6 +58,13 @@ export function PlayerBar({ session, actions, manifest }: { session: PlaybackSes
   }, [note]);
 
   const cantor = manifest.cantors[rec.cantor];
+  const [picker, setPicker] = useState(false);
+  const multiTone = tonesOf(session.recordings).length > 1;
+  const isOtherDay = settings.dateOverride != null && fixedFromIso(settings.dateOverride) !== todayFixed();
+  const dayTuneLabel = isOtherDay ? t.daysTune : t.todaysTune;
+  const ordered = [...session.recordings].sort(
+    (a, b) => TONE_ORDER.indexOf(a.tone) - TONE_ORDER.indexOf(b.tone),
+  );
   const share = async () => {
     const json = exportTimings(rec.id, session.cues);
     try {
@@ -82,29 +91,56 @@ export function PlayerBar({ session, actions, manifest }: { session: PlaybackSes
         <div className="pl-titles">
           <span className="pl-title">{L(session.item.title)}</span>
           <span className="pl-sub">
-            {session.recordings.length > 1 ? (
-              <select
-                className="pl-cantor"
-                value={rec.id}
-                onChange={(e) => actions.chooseRecording(e.target.value)}
-                aria-label={t.recordings}
-              >
-                {session.recordings.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {L(manifest.cantors[r.cantor] ?? { ar: r.cantor })}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              cantor && L(cantor)
-            )}
+            {cantor && L(cantor)}
             <span className="pl-credit"> · {L(manifest.credit)}</span>
           </span>
+          {(multiTone || session.recordings.length > 1) && (
+            <button
+              className={`pl-tune${picker ? " on" : ""}`}
+              onClick={() => setPicker(!picker)}
+              aria-expanded={picker}
+              aria-label={`${t.tunes}: ${t.toneLabel(rec.tone)}`}
+            >
+              {t.toneLabel(rec.tone)}
+              <span aria-hidden> ▾</span>
+            </button>
+          )}
         </div>
         <button className="pl-icon" onClick={actions.close} aria-label={t.closePlayer}>
           <Icon d={CLOSE} />
         </button>
       </div>
+
+      {!session.toneMatched && session.recording.tone !== session.dayTone && (
+        <p className="pl-note pl-tone-note">{t.noToneYet(session.dayTone, rec.tone)}</p>
+      )}
+
+      {picker && !tapping && (
+        <ul className="pl-tunes" aria-label={t.tunes}>
+          {ordered.map((r) => {
+            const c = manifest.cantors[r.cantor];
+            return (
+              <li key={r.id}>
+                <button
+                  className={`pl-tune-opt${r.id === rec.id ? " on" : ""}`}
+                  aria-pressed={r.id === rec.id}
+                  onClick={() => {
+                    setPicker(false);
+                    if (r.id !== rec.id) actions.chooseRecording(r.id);
+                  }}
+                >
+                  <span className="pl-tune-name">{t.toneLabel(r.tone)}</span>
+                  <span className="pl-tune-sub">
+                    {t.toneWhen[r.tone]}
+                    {c && ` · ${L(c)}`}
+                  </span>
+                  {r.tone === session.dayTone && <span className="badge pl-tune-today">{dayTuneLabel}</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
       <div className="pl-seek">
         <span className="pl-time">{formatTime(st.t)}</span>
