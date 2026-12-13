@@ -16,6 +16,7 @@ import { DaySheet, copticDateLabel } from "./DaySheet";
 import { SearchSheet } from "./SearchSheet";
 import { ListenSheet } from "./ListenSheet";
 import { useListen } from "./useListen";
+import { useListenBeta } from "./useListenBeta";
 import { LibraryContext, NowContext, useAutoScroll, usePlayback } from "./playback";
 import { PlayerBar } from "./PlayerBar";
 
@@ -80,7 +81,16 @@ export function App() {
   }, [liturgy]);
 
   const listen = useListen({ liturgy, placed, currentId, onMove: (id) => select(id, true) });
-  const following = listen.state.mode === "follow" && (listen.state.phase === "listening" || listen.state.phase === "starting");
+  const beta = useListenBeta({ liturgy, placed, day, massLang: settings.massLang, currentId, onMove: (id) => select(id, true) });
+  const following =
+    (listen.state.mode === "follow" && (listen.state.phase === "listening" || listen.state.phase === "starting")) ||
+    (beta.state.mode === "follow" && (beta.state.phase === "listening" || beta.state.phase === "preparing"));
+  // one "are we at …?" question at a time, from whichever engine is following
+  const ask = listen.state.ask ?? beta.state.ask;
+  const dismissAsk = () => {
+    listen.dismissAsk();
+    beta.dismissAsk();
+  };
 
   const openResult = (itemId: string, blockId: string | null) => {
     setSheet(null);
@@ -238,19 +248,20 @@ export function App() {
       />
       <SettingsSheet open={sheet === "settings"} onClose={() => setSheet(null)} />
       <DaySheet open={sheet === "day"} onClose={() => setSheet(null)} />
-      {listen.state.ask && (
+      {ask && (
         <div className="ask-banner" role="status">
           <span>
-            {t.areWeAt} <strong>{(() => { const p = placed.find((x) => x.item.id === listen.state.ask); return p ? ctx.L(p.item.title) : ""; })()}</strong>?
+            {t.areWeAt} <strong>{(() => { const p = placed.find((x) => x.item.id === ask); return p ? ctx.L(p.item.title) : ""; })()}</strong>?
           </span>
-          <button className="btn" onClick={() => { select(listen.state.ask!, true); listen.dismissAsk(); }}>{t.yes}</button>
-          <button className="btn ghost-inline" onClick={listen.dismissAsk}>{t.no}</button>
+          <button className="btn" onClick={() => { select(ask, true); dismissAsk(); }}>{t.yes}</button>
+          <button className="btn ghost-inline" onClick={dismissAsk}>{t.no}</button>
         </div>
       )}
       <ListenSheet
         open={sheet === "listen"}
         onClose={() => setSheet(null)}
         listen={listen}
+        beta={beta}
         placed={placed}
         currentId={currentId}
         onGo={(id) => {

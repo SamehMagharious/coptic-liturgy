@@ -397,3 +397,18 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .col.lines .ln { transition: none; } }
+
+/* Find my place — beta engine */
+.download-card { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.cand-bar.wide { width: 100%; height: 8px; }
+.level { display: inline-block; vertical-align: middle; margin-inline-start: 10px; width: 64px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.level > span, .cand-bar.wide > span { display: block; height: 100%; background: var(--gold); transition: width 0.2s; }
+.beta-status { padding: 8px 0; border-top: 1px solid var(--line); }
+.beta-status p { margin: 0; }
+.beta-status .probable { color: var(--muted); }
+.beta-status .confirmed strong, .beta-status .probable strong { font-size: 18px; }
+:root[lang="ar"] .beta-status strong { font-family: var(--naskh); }
+.warn-note { color: var(--red); }
+.diag { margin: 8px 0; color: var(--muted); }
+.diag summary { cursor: pointer; font-size: 13px; }
+.diag p { word-break: break-word; }

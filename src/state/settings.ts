@@ -28,6 +28,7 @@ export interface Settings {
   monastery: boolean;
   keepAwake: boolean;
   massLang: "ar" | "en"; // language the Mass is prayed in, for listening
+  listenEngine: "standard" | "beta"; // Find my place: Safari speech (standard) or on-device model (beta)
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -47,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   monastery: false,
   keepAwake: true,
   massLang: "ar",
+  listenEngine: "standard",
 };
 
 const KEY = "coptic-liturgy:settings:v1";

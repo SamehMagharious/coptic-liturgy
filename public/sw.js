@@ -13,7 +13,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== AUDIO && k !== SHELL) await caches.delete(k);
+      for (const k of await caches.keys()) if (k !== AUDIO && k !== SHELL && !k.startsWith("models-")) await caches.delete(k); // models-*: Find-my-place v2, managed by the app
       await self.clients.claim();
     })(),
   );
@@ -24,6 +24,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/models/")) return; // large model parts: cached by src/platform/acoustic/loader.ts
   if (url.pathname.includes("/audio/")) e.respondWith(audio(req, url));
   else if (req.mode === "navigate") e.respondWith(networkFirst(req));
   else e.respondWith(staleWhileRevalidate(req, e));

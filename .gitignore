@@ -6,3 +6,4 @@ android/
 *.tsbuildinfo
 .DS_Store
 __pycache__/
+*.so

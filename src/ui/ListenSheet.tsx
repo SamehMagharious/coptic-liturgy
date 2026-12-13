@@ -6,18 +6,22 @@ import { useApp } from "./AppContext";
 import { Segmented, Toggle } from "./controls";
 import { Sheet } from "./Sheet";
 import type { useListen } from "./useListen";
+import { BetaPanel } from "./BetaPanel";
+import type { useListenBeta } from "./useListenBeta";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   listen: ReturnType<typeof useListen>;
+  beta: ReturnType<typeof useListenBeta>;
   placed: PlacedItem[];
   currentId: string | null;
   onGo: (itemId: string) => void;
 }
 
-export function ListenSheet({ open, onClose, listen, placed, currentId, onGo }: Props) {
+export function ListenSheet({ open, onClose, listen, beta, placed, currentId, onGo }: Props) {
   const { settings: s, t, L } = useApp();
+  const betaOn = beta.state.supported && s.listenEngine === "beta";
   const [anywhere, setAnywhere] = useState(!currentId);
   const st = listen.state;
   const title = (id: string) => {
@@ -31,7 +35,27 @@ export function ListenSheet({ open, onClose, listen, placed, currentId, onGo }: 
 
   return (
     <Sheet open={open} title={t.listen} onClose={onClose}>
-      {st.available === false ? (
+      {beta.state.supported && (
+        <div className="field">
+          <span className="field-label">{t.engine}</span>
+          <Segmented
+            id="listen-engine"
+            value={s.listenEngine}
+            onChange={(v) => {
+              void listen.stop();
+              beta.stop();
+              settingsStore.update({ listenEngine: v });
+            }}
+            options={[
+              { value: "standard", label: t.engineStandard },
+              { value: "beta", label: t.engineBeta },
+            ]}
+          />
+        </div>
+      )}
+      {betaOn ? (
+        <BetaPanel beta={beta} placed={placed} currentId={currentId} onGo={onGo} />
+      ) : st.available === false ? (
         <p className="hint">{t.noSpeech}</p>
       ) : (
         <>
