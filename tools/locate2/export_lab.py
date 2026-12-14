@@ -8,6 +8,12 @@ Run once when the lab changes; the outputs are committed, so the app never needs
                                   learned from all Masses using that model) — optional in the engine
   /home/claude/lab/export/locate2-parity.json   per-Mass setup for src/domain/locate2/parity.lab.test.ts
                                   (leave-one-Mass-out durations, today's items, seasons, text source)
+
+  --ws (iteration 5, word spotting; only these outputs):
+  content/locate/ws-offsets.json  per-item chance level of the word-alignment score (lab/wordspot/debias_ws.py, k = 0,
+                                  60 s window, reversed-order null), learned from all Arabic Masses
+  /home/claude/lab/export/locate2-ws.json  per Mass: leave-one-Mass-out offsets + the lab's heard words (greedy, 5 s
+                                  blocks) + the lab's iteration-5 results, for ws.parity.lab.test.ts
 """
 import json, os, sys
 from pathlib import Path
@@ -80,5 +86,44 @@ def main():
     print("exported")
 
 
+WS_RECS = ("a_minasamy", "d_ayad", "e_yousef", "h_bm1", "h_bm1d")
+WS_RESULT = "r5_p4ws_K_ws20_m_ws5_off0_rev1_win60_{rec}.json"
+
+
+def ws_export():
+    for p in ("wordspot",):
+        sys.path.insert(0, str(LAB / p))
+    import debias_ws  # noqa: E402
+    import ws  # noqa: E402
+    from wslocator import WSLocator  # noqa: E402
+
+    def make(r):
+        return WSLocator(w_ws=1.0, K_ws=20.0, ws_kw=dict(th=0.72, gl=0.15, gh=1.0, gh_tail=0.5), ws_window=60.0,
+                         ws_rev=1.0, model="fc", fields=("ar", "cop"), delta=6.0, K=100, margin=20,
+                         text=("fc-text", 6), track_kw={"null_q": 0.99})
+
+    def as_items(o):
+        return {k: round(float(o[i]), 4) for i, k in enumerate(ORDER) if abs(o[i]) > 1e-9}
+
+    allo = debias_ws.offsets("__none__", make, k=0.0, window=60.0, rev=1.0)
+    (ROOT / "content/locate/ws-offsets.json").write_text(json.dumps(
+        {"note": "Per-part chance level of the word-alignment score (lab iteration 5), Arabic model.",
+         "fc-ar": as_items(allo)}, separators=(",", ":")), encoding="utf-8")
+    out = {}
+    for rec in WS_RECS:
+        res = json.load(open(LAB / "cache" / WS_RESULT.format(rec=rec)))[rec]
+        out[rec] = {
+            "offsets": as_items(debias_ws.offsets(rec, make, k=0.0, window=60.0, rev=1.0)),
+            "words": ws.heard_words(rec),
+            "lab": {k: {kk: vv for kk, vv in res[k].items() if kk != "runs"} if isinstance(res[k], dict) else res[k]
+                    for k in ("spoken", "chant", "follow")},
+        }
+    (LAB / "export/locate2-ws.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    print("exported ws")
+
+
 if __name__ == "__main__":
-    main()
+    if "--ws" in sys.argv:
+        ws_export()
+    else:
+        main()

@@ -121,3 +121,32 @@ Files: `public/models/{fc-ar,en-small}/model.partNN.bin` (40 MB parts) + `manife
 - Re-run: `MODEL_PARITY=1 npx vitest run src/platform/acoustic` (node, needs /tmp fixtures from verify step) and the
   browser benchmark `tools/locate2/bench_browser.py` (see its docstring).
 
+
+## Word spotting (lab iteration 5, Arabic model)
+
+For chanted Masses where the model gets only a few words right (e.g. Abouna Bola Malak), `src/domain/locate2/words.ts`
+adds a word-alignment term to the segment evidence (lab "P4 + WS step 4"):
+
+- heard words = the greedy words of each 5 s block (`model.decode`), last 60 s, normalized (no tashkeel; alef/ya/ta
+  marbuta/hamza seats folded; Arabic letters only);
+- fuzzy lexicon match against today's Arabic + Coptic-in-Arabic-letters words + the season's Fractions: normalized
+  Levenshtein ≥ 0.72 (shorter than 3 letters: exact), score idf × (0.5 + 0.5·(sim − 0.72)/0.28);
+- Smith–Waterman over the liturgy word sequence (heard-word skip −1, liturgy-word skip −0.15, −0.5 per later heard
+  word), best alignment ending in each segment, minus the same words aligned in reversed order;
+- evidence += max(0, score − per-part chance level − 5) / 20 (`content/locate/ws-offsets.json`, from
+  `tools/locate2/export_lab.py --ws`, learned on the Arabic Masses).
+
+English (en-small) is unchanged. Lab parity (`LOCATE2_WS=1 npx vitest run src/domain/locate2/parity.lab.test.ts`,
+≈ 8 min): identical to the lab on all five Masses —
+
+| Mass | spoken find (answered/right/wrong %/median s) | chant find | follow |
+|---|---|---|---|
+| a_minasamy | 100/100/0/15 | 95/89/10/50 | .92 |
+| d_ayad | 75/100/0/50 | 55/100/0/90 | .89 |
+| e_yousef | 95/100/0/25 | 80/94/5/90 | .97 |
+| h_bm1 (Bola Malak) | 95/95/5/70 | 55/100/0/60 | .84 |
+| h_bm1d (same, speaker → room → phone) | 65/100/0/60 | 50/100/0/107.5 | .76 |
+
+Cost in Node: building the lexicon ≈ 40 ms once (≈ 15 k liturgy words, 4.5 k types); an update ≈ 11–20 ms
+(first update ≈ 90 ms while the per-word similarity cache fills). The Diagnostics line shows
+"words: matched/heard" and the last matched liturgy words.

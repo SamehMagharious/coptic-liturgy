@@ -193,6 +193,15 @@ export function BetaPanel({ beta, placed, currentId, onGo }: Props) {
           level {Math.round(st.level)} dB
           {loc ? ` · state ${loc.kind}${"conf" in loc ? ` ${Math.round(loc.conf * 100)}%` : ""}` : ""}
         </p>
+        {st.diag.words && (
+          <p className="fine" dir="auto">
+            <span dir="ltr">
+              words: {st.diag.words.matched}/{st.diag.words.heard}
+              {st.diag.words.recent.length ? " · " : ""}
+            </span>
+            {st.diag.words.recent.join(" ")}
+          </p>
+        )}
         {st.heard && (
           <p className="fine" dir="auto">
             {st.heard.slice(-160)}

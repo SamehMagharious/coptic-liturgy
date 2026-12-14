@@ -44,3 +44,15 @@ export async function loadOffsets(model: ModelId): Promise<Record<string, number
   const all = (await import("../../../content/locate/offsets.json")).default as Record<string, Record<string, number>>;
   return all[model] ?? {};
 }
+/** content/locate/fractions.json — seasonal Fraction prayers (locate-only alternatives of the part "fraction"). */
+export async function loadFractions(): Promise<{ season: string; anyTime: boolean; ar?: string; en?: string; copAr?: string }[]> {
+  const d = (await import("../../../content/locate/fractions.json")).default as unknown as {
+    fractions: { season: string; anyTime: boolean; ar?: string; en?: string; copAr?: string }[];
+  };
+  return d.fractions;
+}
+/** content/locate/ws-offsets.json — per-part chance level of the word-alignment score (word spotting). */
+export async function loadWsOffsets(model: ModelId): Promise<Record<string, number>> {
+  const all = (await import("../../../content/locate/ws-offsets.json")).default as unknown as Record<string, unknown>;
+  return (all[model] as Record<string, number> | undefined) ?? {};
+}

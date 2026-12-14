@@ -20,11 +20,17 @@ def p4_results():
         for rec, r in json.load(open(f)).items():
             out[rec] = {k: {kk: vv for kk, vv in v.items() if kk != "runs"} if isinstance(v, dict) else v
                         for k, v in r.items() if k in ("spoken", "chant", "follow")}
+    for f in glob.glob(str(LAB / "cache/r5_p4__*.json")):          # iteration 5: P4 on the Bola Malak proxies
+        if f.endswith("_fixed.json"): continue
+        for rec, r in json.load(open(f)).items():
+            out.setdefault(rec, {k: {kk: vv for kk, vv in v.items() if kk != "runs"} if isinstance(v, dict) else v
+                                 for k, v in r.items() if k in ("spoken", "chant", "follow")})
     return out
 
 def main():
     res = p4_results(); out = {}
     for rec in locate.LANG:
+        if not (LAB / f"labels/{rec}.json").exists() or not (LAB / f"data/{rec}.wav").exists(): continue
         out[rec] = {
             "seconds": len(H.audio(rec)) / 16000,
             "spoken": H.probes(rec, 20, 0),

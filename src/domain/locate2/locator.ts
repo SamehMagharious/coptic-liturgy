@@ -10,6 +10,7 @@ import { buildLayout, scoresPerSegment, type Layout } from "./layout";
 import { spot } from "./spot";
 import { scoreHeardWeak } from "./text";
 import { PosTracker, type TrackerOptions } from "./tracker";
+import { buildWordLexicon, normWord, WordSpotter, type WordText } from "./words";
 
 export interface Locator2Params {
   /** spotting bonus per matched token */
@@ -34,6 +35,13 @@ export interface Locator2Params {
   confident: number;
   /** subtract per-part chance-level offsets (lab "debias"); off in P4 */
   useOffsets: boolean;
+  /** word spotting (lab iteration 5): evidence += wWS · max(0, align − offset − wsMargin) / wsK; needs `words` */
+  useWS: boolean;
+  wWS: number;
+  wsK: number;
+  wsMargin: number;
+  /** weight of the reversed-order null */
+  wsRev: number;
 }
 
 /** Lab iteration-4 settings (P4), tuned on the first three Masses only. */
@@ -41,10 +49,12 @@ export const PARAMS: Record<ModelId, Locator2Params> = {
   "fc-ar": {
     delta: 6, K: 100, margin: 20, wText: 0.5, weak: 6, tick: 5, beta: 12, seg: 10, nullQ: 0.99,
     hint: [-2, 20], tentative: 0.3, confident: 0.7, useOffsets: false,
+    useWS: true, wWS: 1, wsK: 20, wsMargin: 5, wsRev: 1,
   },
   "en-small": {
     delta: 4, K: 40, margin: 0, wText: 0.5, weak: 6, tick: 5, beta: 12, seg: 10, nullQ: 0.99,
     hint: [-2, 20], tentative: 0.3, confident: 0.7, useOffsets: false,
+    useWS: false, wWS: 1, wsK: 20, wsMargin: 5, wsRev: 1,
   },
 };
 
@@ -62,7 +72,18 @@ export interface Locator2Options {
   /** v1 matcher index, for text evidence; omit to use sound only */
   textIndex?: LocateIndex;
   offsets?: Record<string, number>;
+  /** liturgy word text for word spotting (buildWordText) and its per-part chance levels (ws-offsets.json) */
+  words?: WordText;
+  wsOffsets?: Record<string, number>;
   params?: Partial<Locator2Params>;
+}
+
+/** What word spotting saw in the last update (for diagnostics). */
+export interface WordStats {
+  heard: number;
+  matched: number;
+  /** liturgy words matched by the most recent heard words (newest last) */
+  recent: string[];
 }
 
 export interface Candidate {
@@ -85,6 +106,9 @@ export class Locator2 {
   private tr!: PosTracker;
   private cands: Candidate[] = [];
   private readonly perTok: Float32Array;
+  private readonly ws: WordSpotter | null;
+  private readonly wsOff: Float32Array | null;
+  private wstats: WordStats = { heard: 0, matched: 0, recent: [] };
 
   constructor(private readonly opts: Locator2Options) {
     this.params = { ...PARAMS[opts.model], ...opts.params };
@@ -103,6 +127,15 @@ export class Locator2 {
       this.layout.segItem.forEach((p, s) => (so[s] = opts.offsets![opts.order[p]!] ?? 0));
       this.segOffset = so;
     } else this.segOffset = null;
+    if (this.params.useWS && opts.words) {
+      this.ws = new WordSpotter(buildWordLexicon(this.layout, opts.words, opts.fractionSeasons));
+      const wo = new Float32Array(this.layout.segItem.length);
+      if (opts.wsOffsets) this.layout.segItem.forEach((p, s) => (wo[s] = opts.wsOffsets![opts.order[p]!] ?? 0));
+      this.wsOff = wo;
+    } else {
+      this.ws = null;
+      this.wsOff = null;
+    }
     this.reset();
   }
 
@@ -126,14 +159,17 @@ export class Locator2 {
     return scoresPerSegment(this.layout, this.perTok);
   }
 
-  /** One update (every `tick` seconds) from the posteriors of the last window and the words heard in the last ~20 s. */
-  update(lp: Float32Array, T: number, V: number, fps: number, text?: string): LocateState {
+  /**
+   * One update (every `tick` seconds) from the posteriors of the last window, the words heard in the last ~20 s
+   * (text evidence) and, for word spotting, the words heard in the last 60 s, oldest first.
+   */
+  update(lp: Float32Array, T: number, V: number, fps: number, text?: string, heardWords?: readonly string[]): LocateState {
     const windowSec = T / fps;
-    return this.ingest(windowSec >= 5 ? this.spotSegments(lp, T, V) : null, windowSec, text);
+    return this.ingest(windowSec >= 5 ? this.spotSegments(lp, T, V) : null, windowSec, text, heardWords);
   }
 
   /** Same as update() with precomputed per-segment spotting scores (raw = null: no acoustic evidence). */
-  ingest(raw: Float32Array | null, windowSec: number, text?: string): LocateState {
+  ingest(raw: Float32Array | null, windowSec: number, text?: string, heardWords?: readonly string[]): LocateState {
     const p = this.params;
     const S = this.layout.segItem.length;
     let ev: Float64Array | null = null;
@@ -167,6 +203,33 @@ export class Locator2 {
         for (let s = 0; s < S; s++) ev[s]! += p.wText * tv[this.layout.segItem[s]!]!;
       }
     }
+    if (this.ws && heardWords) {
+      const heard: string[] = [];
+      for (const w of heardWords) {
+        const n = normWord(w);
+        if (n) heard.push(n);
+      }
+      const seg = this.ws.segScores(heard, S, p.wsRev);
+      let mx = 0;
+      if (seg) for (let s = 0; s < S; s++) if (seg[s]! > mx) mx = seg[s]!;
+      if (seg && mx > 0) {
+        ev ??= new Float64Array(S);
+        for (let s = 0; s < S; s++) {
+          const e = Math.max(0, seg[s]! - this.wsOff![s]! - p.wsMargin) / p.wsK;
+          ev[s]! += p.wWS * e;
+        }
+      }
+      const recent: string[] = [];
+      let matched = 0;
+      for (const w of heard) {
+        const b = this.ws.bestType(w);
+        if (b) {
+          matched++;
+          recent.push(b);
+        }
+      }
+      this.wstats = { heard: heard.length, matched, recent: recent.slice(-6) };
+    }
     if (ev) for (let s = 0; s < S; s++) ev[s]! *= p.tick / 20;
     this.tr.step(ev);
     const m = this.tr.itemMass(this.opts.order.length);
@@ -176,6 +239,11 @@ export class Locator2 {
       conf: (j > 0 ? m[j - 1]! : 0) + m[j]! + (j + 1 < m.length ? m[j + 1]! : 0),
     }));
     return this.state();
+  }
+
+  /** Word spotting in the last update (null when off). */
+  get wordStats(): WordStats | null {
+    return this.ws ? this.wstats : null;
   }
 
   get candidates(): Candidate[] {

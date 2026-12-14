@@ -11,9 +11,10 @@ import { fractionSeasonsFor } from "../domain/locate2/seasons";
 import type { LiturgicalContext } from "../domain/calendar/context";
 import type { Liturgy } from "../domain/content/schema";
 import { buildLocateIndex, followDecision, loadLocateExtras } from "../domain/locate";
-import { Locator2, type LocateState } from "../domain/locate2/locator";
+import { Locator2, type LocateState, type WordStats } from "../domain/locate2/locator";
 import { roundHalfEven } from "../domain/locate2/layout";
-import { loadDurations, loadTokenText, type ModelId } from "../domain/locate2/data";
+import { loadDurations, loadFractions, loadTokenText, loadWsOffsets, type ModelId } from "../domain/locate2/data";
+import { buildWordText } from "../domain/locate2/words";
 import type { PlacedItem } from "../domain/navigation";
 import type { AcousticModel } from "../platform/acoustic";
 import { fetchManifest, isModelCached, type LoadProgress } from "../platform/acoustic/loader";
@@ -30,6 +31,8 @@ export interface BetaDiag {
   skipped: number;
   inputRate: number;
   processing: string; // what the browser applied to the mic, e.g. "ec off · ns off · agc off"
+  /** word spotting (Arabic model): words heard / matched to liturgy words in the last 60 s, recent matches */
+  words: WordStats | null;
 }
 
 export interface BetaState {
@@ -59,6 +62,7 @@ export { MODEL_BYTES };
 const HOP = 5; // seconds between updates
 const LEFT = 3; // seconds of context before each 5 s block
 const WINDOW = 20; // seconds the locator looks back
+const WORDS_WINDOW = 60; // seconds of heard words for word spotting (lab iteration 5)
 const FIND_MAX_S = 240;
 const WATCHDOG_S = 15;
 const MAX_BACKLOG = 3; // blocks; beyond this the phone is too slow and we skip ahead
@@ -93,7 +97,7 @@ const INITIAL: BetaState = {
   cached: { "fc-ar": null, "en-small": null },
   download: null,
   lowMemory: false,
-  diag: { model: null, modelMs: 0, locateMs: 0, updates: 0, skipped: 0, inputRate: 0, processing: "" },
+  diag: { model: null, modelMs: 0, locateMs: 0, updates: 0, skipped: 0, inputRate: 0, processing: "", words: null },
 };
 
 const baseUrl = () => new URL(import.meta.env.BASE_URL, document.baseURI).href;
@@ -260,7 +264,13 @@ async function buildLocator(
   lang: "ar" | "en",
   hint: string | null,
 ): Promise<{ loc: Locator2; activeIds: string[] }> {
-  const [tokens, durations, extras] = await Promise.all([loadTokenText(id), loadDurations(), loadLocateExtras("st-basil")]);
+  const [tokens, durations, extras, fractions, wsOffsets] = await Promise.all([
+    loadTokenText(id),
+    loadDurations(),
+    loadLocateExtras("st-basil"),
+    id === "fc-ar" ? loadFractions() : Promise.resolve([]),
+    id === "fc-ar" ? loadWsOffsets(id) : Promise.resolve({}),
+  ]);
   const order = liturgy.sections.flatMap((s) => s.items.map((i) => i.id));
   const activeIds = o.placed.filter((p) => p.active).map((p) => p.item.id);
   const loc = new Locator2({
@@ -271,6 +281,9 @@ async function buildLocator(
     durations: durations[lang],
     fractionSeasons: fractionSeasonsFor(o.day),
     textIndex: buildLocateIndex(liturgy, extras),
+    // word spotting (Arabic model): fuzzy-matched words aligned in order against today's Arabic + Coptic words
+    words: id === "fc-ar" ? buildWordText(liturgy, fractions) : undefined,
+    wsOffsets,
   });
   loc.reset(hint ?? undefined);
   return { loc, activeIds };
@@ -297,6 +310,8 @@ class Run {
   private frames: Float32Array[] = [];
   private frame0 = 0;
   private texts: { end: number; text: string }[] = [];
+  /** words of each 5 s block, for word spotting (last WORDS_WINDOW s) */
+  private blockWords: { start: number; words: string[] }[] = [];
   private startedAt = 0;
   private lastResultAt = 0;
 
@@ -361,6 +376,7 @@ class Run {
       this.kStart = this.k;
       this.frames = [];
       this.texts = [];
+      this.blockWords = [];
       this.set((st) => ({ ...st, diag: { ...st.diag, skipped: st.diag.skipped + 1 } }));
     }
     this.busy = true;
@@ -382,6 +398,8 @@ class Run {
       const text = model.decode(argmaxRows(block, n, V));
       const tEnd = (k + 1) * HOP;
       this.texts.push({ end: tEnd, text });
+      this.blockWords.push({ start: k * HOP, words: text ? text.split(" ") : [] });
+      this.blockWords = this.blockWords.filter((b) => b.start >= tEnd - WORDS_WINDOW);
       // rolling window: the last ≤ 20 s since the (re)start
       const L = Math.min(WINDOW, (k + 1 - this.kStart) * HOP);
       const fa = roundHalfEven((tEnd - L) * fps), fb = roundHalfEven(tEnd * fps);
@@ -392,7 +410,8 @@ class Run {
       this.texts = this.texts.filter((x) => x.end > tEnd - WINDOW);
       const heard = this.texts.map((x) => x.text).join(" ").replace(/\s+/g, " ").trim();
       const t0 = performance.now();
-      const state = loc.update(win, win.length / V, V, fps, heard);
+      const words = this.blockWords.flatMap((b) => b.words);
+      const state = loc.update(win, win.length / V, V, fps, heard, words);
       const locateMs = performance.now() - t0;
       this.onState(state, heard, ms, locateMs);
     } catch (e) {
@@ -441,7 +460,7 @@ class Run {
       loc,
       heard,
       ask: ask === undefined ? st.ask : ask,
-      diag: { ...st.diag, modelMs, locateMs, updates: st.diag.updates + 1 },
+      diag: { ...st.diag, modelMs, locateMs, updates: st.diag.updates + 1, words: this.loc?.wordStats ?? null },
     }));
     if (this.mode === "find" && loc.kind === "confirmed") this.finish("found");
   }
